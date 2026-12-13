@@ -1,0 +1,40 @@
+.hc-giscus {
+    position: relative;
+    min-height: 16rem;
+    width: 100%;
+}
+
+.hc-giscus-frame {
+    opacity: 0;
+    transform: translateY(6px);
+    animation: hcGiscusReveal 0.28s ease 0.15s forwards;
+}
+
+.hc-giscus iframe {
+    display: block;
+    width: 100%;
+    min-height: 18rem;
+    border: 0;
+    background: transparent;
+}
+
+@keyframes hcGiscusReveal {
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .hc-giscus {
+        min-height: 14rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hc-giscus-frame {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}

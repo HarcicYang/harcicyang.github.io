@@ -1,4 +1,4 @@
-/* Rouge syntax highlighting — dark theme */
+/* Rouge syntax highlighting — dark theme with a light-theme override. */
 .highlight { margin: 0; }
 .highlight pre { margin: 0; }
 .highlight .hll { background-color: #49483e; }
@@ -64,3 +64,109 @@
 .highlight .gu { color: #75715e; }
 .highlight .gd { color: #f92672; }
 .highlight .gi { color: #a6e22e; }
+
+html[data-theme="light"] .highlight {
+    color: #24292f;
+}
+
+html[data-theme="light"] .highlight .hll {
+    background-color: #fff8c5;
+}
+
+html[data-theme="light"] .highlight .c,
+html[data-theme="light"] .highlight .cm,
+html[data-theme="light"] .highlight .cp,
+html[data-theme="light"] .highlight .c1,
+html[data-theme="light"] .highlight .cs,
+html[data-theme="light"] .highlight .gu {
+    color: #6e7781;
+}
+
+html[data-theme="light"] .highlight .err {
+    color: #cf222e;
+    background-color: #ffebe9;
+}
+
+html[data-theme="light"] .highlight .k,
+html[data-theme="light"] .highlight .kc,
+html[data-theme="light"] .highlight .kd,
+html[data-theme="light"] .highlight .kn,
+html[data-theme="light"] .highlight .kp,
+html[data-theme="light"] .highlight .kr,
+html[data-theme="light"] .highlight .kt,
+html[data-theme="light"] .highlight .ow {
+    color: #cf222e;
+}
+
+html[data-theme="light"] .highlight .o,
+html[data-theme="light"] .highlight .l,
+html[data-theme="light"] .highlight .m,
+html[data-theme="light"] .highlight .mf,
+html[data-theme="light"] .highlight .mh,
+html[data-theme="light"] .highlight .mi,
+html[data-theme="light"] .highlight .mo,
+html[data-theme="light"] .highlight .il {
+    color: #0550ae;
+}
+
+html[data-theme="light"] .highlight .n,
+html[data-theme="light"] .highlight .p,
+html[data-theme="light"] .highlight .nb,
+html[data-theme="light"] .highlight .bp,
+html[data-theme="light"] .highlight .nl,
+html[data-theme="light"] .highlight .py,
+html[data-theme="light"] .highlight .w,
+html[data-theme="light"] .highlight .ni,
+html[data-theme="light"] .highlight .gh {
+    color: #24292f;
+}
+
+html[data-theme="light"] .highlight .na,
+html[data-theme="light"] .highlight .nv,
+html[data-theme="light"] .highlight .vc,
+html[data-theme="light"] .highlight .vg,
+html[data-theme="light"] .highlight .vi {
+    color: #953800;
+}
+
+html[data-theme="light"] .highlight .nc,
+html[data-theme="light"] .highlight .nf,
+html[data-theme="light"] .highlight .ne,
+html[data-theme="light"] .highlight .nn,
+html[data-theme="light"] .highlight .nd {
+    color: #8250df;
+}
+
+html[data-theme="light"] .highlight .no,
+html[data-theme="light"] .highlight .nt,
+html[data-theme="light"] .highlight .gi,
+html[data-theme="light"] .highlight .sr {
+    color: #116329;
+}
+
+html[data-theme="light"] .highlight .ld,
+html[data-theme="light"] .highlight .s,
+html[data-theme="light"] .highlight .sb,
+html[data-theme="light"] .highlight .sc,
+html[data-theme="light"] .highlight .sd,
+html[data-theme="light"] .highlight .s2,
+html[data-theme="light"] .highlight .sh,
+html[data-theme="light"] .highlight .si,
+html[data-theme="light"] .highlight .sx,
+html[data-theme="light"] .highlight .s1,
+html[data-theme="light"] .highlight .ss {
+    color: #0a3069;
+}
+
+html[data-theme="light"] .highlight .se {
+    color: #0550ae;
+}
+
+html[data-theme="light"] .highlight .gd {
+    color: #82071e;
+    background-color: #ffebe9;
+}
+
+html[data-theme="light"] .highlight .gi {
+    background-color: #dafbe1;
+}

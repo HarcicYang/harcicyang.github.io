@@ -8,7 +8,8 @@
     <title>{{ page.title }} — Harcic's Blog</title>
     <link rel="icon" type="image/svg+xml" href="/resource/favicon.svg">
     <link rel="stylesheet" href="/resource/theme.css?v=rcitrat-site-28">
-    <link rel="stylesheet" href="/resource/syntax.css">
+    <link rel="stylesheet" href="/resource/syntax.css?v=2">
+    <link rel="stylesheet" href="/resource/giscus-comments.css?v=1">
     <style>
         .page-scroll { overflow-x: hidden; }
         .reading-background-shade {
@@ -236,6 +237,12 @@
             margin: 1rem 0;
             border: 1px solid rgba(var(--primary-rgb), 0.1);
         }
+        [data-theme="light"] .post-body pre {
+            color: #24292f;
+            background: rgba(255, 255, 255, 0.62);
+            border-color: rgba(var(--primary-rgb), 0.14);
+            box-shadow: 0 8px 24px rgba(69, 89, 109, 0.1);
+        }
         .post-body pre code {
             background: none;
             padding: 0;
@@ -341,10 +348,6 @@
             -webkit-backdrop-filter: var(--glass-blur);
             border: 1px solid rgba(var(--primary-rgb), 0.06);
         }
-        .comments-section .giscus {
-            margin-top: 0.5rem;
-        }
-
         @media (max-width: 1080px) {
             .toc-close { display: none; }
             .post-toc {
@@ -440,5 +443,6 @@
     <script src="/resource/rcitrat/icons.js?v=rcitrat-site-28"></script>
     <script src="/resource/rcitrat/site.js?v=rcitrat-site-28"></script>
     <script src="/resource/theme.js?v=rcitrat-site-28"></script>
+    <script src="/resource/giscus-comments.js?v=1"></script>
 </body>
 </html>

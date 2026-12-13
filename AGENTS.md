@@ -40,7 +40,7 @@ Gotchas:
 
 ## Blog (`/blog/`)
 
-Jekyll-powered blog with Decap CMS and giscus comments. GitHub Pages auto-builds Jekyll from the repo root.
+Jekyll-powered blog with Decap CMS and GitHub Discussions comments. GitHub Pages auto-builds Jekyll from the repo root.
 
 ```bash
 bundle exec jekyll serve   # blog dev server at http://localhost:4000/blog/
@@ -50,12 +50,14 @@ Key files:
 - `_config.yml` — Jekyll config (permalinks, defaults, excludes)
 - `_posts/` — blog posts (markdown with YAML front matter)
 - `_layouts/blog.html` — blog homepage layout (intro card + post list + search)
-- `_layouts/post.html` — single post layout (content + giscus)
-- `_includes/comments.html` — giscus script (configure repo + category IDs)
+- `_layouts/post.html` — single post layout (content + comments)
+- `_includes/comments.html` — custom comments mount point and Discussion IDs
+- `resource/giscus-comments.js` / `.css` — Giscus iframe controller and page shell
+- `resource/giscus-theme.css` — runtime theme template for the Giscus iframe
 - `Gemfile` — local blog dependencies (Jekyll + `jekyll-commonmark-ghpages`; run `bundle install` before `bundle exec`)
 - `blog/index.html` — entrypoint with `layout: blog` front matter
 - `blog/search.json` — Liquid-generated search index consumed by client-side JS
-- `admin/` — Decap CMS admin panel (needs GitHub OAuth proxy at `https://decap-server.vercel.app`)
+- `admin/` — Decap CMS admin panel (GitHub OAuth proxy at `https://harcicalog.vercel.app`)
 - `resource/blog-renderer.js` — post-page enhancements (collapsible auto TOC + GFM alerts + Mermaid)
 
 Rendering notes:
@@ -67,8 +69,9 @@ Rendering notes:
 
 Gotchas:
 - `dev.py` serves raw files (no Liquid processing) — use `jekyll serve` for blog
+- Comments stay inside the giscus iframe; the parent page only mirrors its session and theme protocol
 - Three `jvav/` files contain `{% raw %}...{% endraw %}` wrappers to prevent Jekyll parsing `{{` in legacy scripts
-- Decap CMS OAuth needs a proxy (`admin/config.yml` → `backend.base_url`)
+- Decap CMS OAuth uses `admin/config.yml` → `backend.base_url`
 
 ## Deployment
 
