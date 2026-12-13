@@ -21,6 +21,9 @@
         }
         .blog-sidebar,
         .blog-main { min-width: 0; }
+        @media (min-width: 769px) {
+            .blog-sidebar { position: sticky; top: 0; }
+        }
         .intro-card {
             display: flex;
             flex-direction: column;
@@ -88,17 +91,21 @@
             flex: 1;
             position: relative;
         }
-        .search-input-wrap svg,
         .search-input-wrap .search-icon {
             position: absolute;
             left: 1rem;
             top: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             transform: translateY(-50%);
             width: 18px;
             height: 18px;
+            font-size: 18px;
+            line-height: 0;
             pointer-events: none;
+            color: var(--text-secondary);
         }
-        .search-input-wrap .search-icon { font-size: 18px; color: var(--text-secondary); }
         .search-input {
             width: 100%;
             padding: 0.6rem 1rem 0.6rem 2.6rem;
