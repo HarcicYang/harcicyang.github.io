@@ -19,7 +19,8 @@
         frameReady: false,
         themeText: "",
         themeTimer: 0,
-        themeRequest: 0
+        themeRequest: 0,
+        resizeMessages: 0
     };
 
     function storageGet(key) {
@@ -131,6 +132,7 @@
     function reloadFrame() {
         if (!state.iframe) return;
         state.frameReady = true;
+        state.resizeMessages = 0;
         state.iframe.src = iframeSource(readSession());
         sendThemeBurst();
     }
@@ -224,7 +226,7 @@
 
     function sendThemeBurst() {
         scheduleTheme();
-        [350, 900, 1800, 3200, 5000].forEach(function (delay) {
+        [350, 900, 1800, 3200, 5000, 8000, 12000, 20000].forEach(function (delay) {
             window.setTimeout(applyTheme, delay);
         });
     }
@@ -236,11 +238,20 @@
 
         if (data.resizeHeight && state.iframe) {
             state.iframe.style.height = Math.max(288, Number(data.resizeHeight) || 0) + "px";
+            if (state.resizeMessages < 3) {
+                state.resizeMessages += 1;
+                scheduleTheme();
+            }
         }
 
         if (data.signOut || (data.error && /Bad credentials|Invalid state value|State has expired/.test(data.error))) {
             storageRemove(SESSION_KEY);
             reloadFrame();
+            return;
+        }
+
+        if (data.discussion) {
+            scheduleTheme();
         }
     }
 
