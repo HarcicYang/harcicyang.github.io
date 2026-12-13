@@ -11,6 +11,22 @@
     <link rel="stylesheet" href="/resource/syntax.css">
     <style>
         .page-scroll { overflow-x: hidden; }
+        .reading-background-shade {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background: var(--hc-bg);
+            opacity: 0;
+            animation: readingBackgroundDeepen 900ms var(--hc-ease) 300ms forwards;
+        }
+        /* 50% over the global 72% overlay reaches the reading page's 86% depth. */
+        @keyframes readingBackgroundDeepen {
+            to { opacity: 0.5; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .reading-background-shade { animation: none; opacity: 0.5; }
+        }
 
         .post-reading {
             width: 100%;
@@ -371,6 +387,8 @@
     <script src="/resource/rcitrat/color.js?v=rcitrat-site-28"></script>
 </head>
 <body>
+    <div class="reading-background-shade" aria-hidden="true"></div>
+
     <div class="post-top-actions">
         <a href="/blog/" class="back-btn ic-host">
             <hc-icon name="back"></hc-icon>
