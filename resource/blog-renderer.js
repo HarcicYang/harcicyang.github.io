@@ -38,6 +38,27 @@
         });
     }
 
+    function adoptAuthoredHeadingAnchors(headings) {
+        var links = postBody.querySelectorAll('a[href^="#"]');
+        links.forEach(function (link) {
+            var href = link.getAttribute("href");
+            if (!href || href.length < 2) return;
+
+            var fragment;
+            try {
+                fragment = decodeURIComponent(href.slice(1)).replace(/\s+/g, " ").trim();
+            } catch (error) {
+                return;
+            }
+            if (!fragment || document.getElementById(fragment)) return;
+
+            var matches = headings.filter(function (heading) {
+                return heading.textContent.replace(/\s+/g, " ").trim() === fragment;
+            });
+            if (matches.length === 1) matches[0].id = fragment;
+        });
+    }
+
     function buildTableOfContents() {
         var toc = document.getElementById("post-toc");
         var tocToggle = document.getElementById("tocToggle");
@@ -50,6 +71,8 @@
             if (tocToggle) tocToggle.hidden = true;
             return;
         }
+
+        adoptAuthoredHeadingAnchors(headings);
 
         var usedIds = {};
         headings.forEach(function (heading, index) {
