@@ -74,6 +74,33 @@
         var list = document.createElement("ul");
         list.className = "post-toc-list";
 
+        function scrollToHeading(heading, hash) {
+            var scroller = document.querySelector(".page-scroll");
+            var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+            requestAnimationFrame(function () {
+                requestAnimationFrame(function () {
+                    if (!scroller) {
+                        heading.scrollIntoView({
+                            behavior: reduceMotion ? "auto" : "smooth",
+                            block: "start"
+                        });
+                    } else {
+                        var margin = parseFloat(getComputedStyle(heading).scrollMarginTop) || 0;
+                        var top = scroller.scrollTop +
+                            heading.getBoundingClientRect().top -
+                            scroller.getBoundingClientRect().top -
+                            Math.max(72, margin);
+                        scroller.scrollTo({
+                            top: top,
+                            behavior: reduceMotion ? "auto" : "smooth"
+                        });
+                    }
+                    window.history.pushState(null, "", hash);
+                });
+            });
+        }
+
         headings.forEach(function (heading) {
             var item = document.createElement("li");
             var link = document.createElement("a");
@@ -81,7 +108,11 @@
 
             link.href = "#" + heading.id;
             link.textContent = heading.textContent.trim();
-            link.addEventListener("click", function () {
+            link.addEventListener("click", function (event) {
+                if (event.button !== 0 || event.metaKey || event.ctrlKey ||
+                    event.shiftKey || event.altKey) return;
+                event.preventDefault();
+
                 var details = heading.closest("details");
                 while (details) {
                     details.open = true;
@@ -89,6 +120,7 @@
                         ? details.parentElement.closest("details")
                         : null;
                 }
+                scrollToHeading(heading, link.getAttribute("href"));
             });
 
             item.className = "post-toc-item post-toc-h" + level;
