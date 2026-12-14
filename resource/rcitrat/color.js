@@ -4,6 +4,7 @@
 
     var STORAGE_KEY = "rcitrat.seed";
     var THEME_KEY = "theme";
+    var LOADER_SEEN_KEY = "rcitrat.initial-loader-seen";
     var BACKGROUNDS = [
         { background: "1.webp", dark: [153, 30, 38], light: [131, 22, 29] },
         { background: "2.webp", dark: [143, 94, 68], light: [127, 79, 54] },
@@ -309,5 +310,41 @@
         });
     }, { passive: true });
 
+    function setupInitialLoader() {
+        var navigation = performance.getEntriesByType("navigation")[0];
+        var navigationType = navigation && navigation.type;
+        if (navigationType === "back_forward") return;
+
+        var seen = false;
+        var storage = safeSessionStorage();
+        try {
+            seen = storage && storage.getItem(LOADER_SEEN_KEY) === "1";
+            if (storage) storage.setItem(LOADER_SEEN_KEY, "1");
+        } catch (error) { /* storage is optional */ }
+
+        var internalReferrer = false;
+        try {
+            internalReferrer = !!document.referrer && new URL(document.referrer).origin === window.location.origin;
+        } catch (error) { /* malformed referrers are treated as external */ }
+
+        if (navigationType !== "reload" && (seen || internalReferrer)) return;
+
+        root.classList.add("hc-initial-load");
+        var finish = function () {
+            setTimeout(function () {
+                root.classList.add("hc-initial-load-done");
+                setTimeout(function () {
+                    root.classList.remove("hc-initial-load", "hc-initial-load-done");
+                }, 420);
+            }, 180);
+        };
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", finish, { once: true });
+        } else {
+            finish();
+        }
+    }
+
     restore();
+    setupInitialLoader();
 })();

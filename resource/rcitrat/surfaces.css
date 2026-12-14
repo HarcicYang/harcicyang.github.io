@@ -1,5 +1,40 @@
 /* Tonal Borderless: translucent surfaces with one shared small blur radius. */
 
+html.hc-initial-load::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    background: var(--hc-bg, #0a0a0a);
+    transition: opacity 400ms ease, visibility 400ms ease;
+}
+
+html.hc-initial-load::after {
+    content: "";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 9999;
+    width: 42px;
+    height: 42px;
+    margin: -21px 0 0 -21px;
+    border: 3px solid rgba(127, 127, 127, 0.2);
+    border-top-color: var(--hc-accent);
+    border-radius: 50%;
+    animation: hc-initial-load-spin 700ms linear infinite;
+    transition: opacity 250ms ease, visibility 250ms ease;
+}
+
+html.hc-initial-load.hc-initial-load-done::before,
+html.hc-initial-load.hc-initial-load-done::after {
+    opacity: 0;
+    visibility: hidden;
+}
+
+@keyframes hc-initial-load-spin {
+    to { transform: rotate(360deg); }
+}
+
 @view-transition {
     navigation: auto;
 }
@@ -1190,6 +1225,12 @@ html.rcitrat-preview .msg-bubble {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    html.hc-initial-load::before,
+    html.hc-initial-load::after {
+        animation: none;
+        transition-duration: .01ms;
+    }
+
     ::view-transition-group(root),
     ::view-transition-group(hc-theme-toggle),
     ::view-transition-group(hc-back),
