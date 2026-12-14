@@ -28,7 +28,7 @@
         caution: '<path d="M8.4 3.5h7.2l4.9 4.9v7.2l-4.9 4.9H8.4l-4.9-4.9V8.4z"/><path class="ic-a" d="M12 7.5v6M12 17.2v.1"/>',
         notice: '<path d="M5.2 4.8h13.6A1.8 1.8 0 0 1 20.6 6.6v9.6a1.8 1.8 0 0 1-1.8 1.8H11l-4.6 3v-3H5.2a1.8 1.8 0 0 1-1.8-1.8V6.6a1.8 1.8 0 0 1 1.8-1.8z"/><path class="ic-a" d="M12 8.6v4.5M12 15.8v.1"/>',
         play: '<path class="ic-fill" d="M8.5 5.8v12.4c0 .8.9 1.3 1.6.8l9.3-6.2c.6-.4.6-1.2 0-1.6L10.1 5c-.7-.5-1.6 0-1.6.8z"/>',
-        pause: '<rect class="ic-fill" x="6.5" y="5" width="4" height="14" rx="1.4"/><rect class="ic-fill" x="13.5" y="5" width="4" height="14" rx="1.4"/>',
+        pause: '<path d="M8.5 5v14M15.5 5v14"/>',
         prev: '<path d="M6 5.5v13"/><path class="ic-fill" d="M18 6.4v11.2c0 .8-.9 1.2-1.5.8L9 13c-.6-.4-.6-1.3 0-1.7l7.5-5.6c.6-.5 1.5-.1 1.5.7z"/>',
         next: '<path d="M18 5.5v13"/><path class="ic-fill" d="M6 6.4v11.2c0 .8.9 1.2 1.5.8L15 13c.6-.4.6-1.3 0-1.7L7.5 5.7C6.9 5.2 6 5.6 6 6.4z"/>',
         check: '<path class="ic-a ck" d="M5 12.5l4.2 4.2L19 7" pathLength="100"/>',
