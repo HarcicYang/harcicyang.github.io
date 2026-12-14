@@ -454,42 +454,6 @@ a {
     -webkit-tap-highlight-color: transparent;
 }
 
-.back-btn,
-.theme-toggle {
-    position: fixed;
-    top: max(18px, env(safe-area-inset-top));
-    z-index: 20;
-    display: inline-flex;
-    height: 42px;
-    align-items: center;
-    justify-content: center;
-}
-
-.back-btn {
-    left: max(22px, calc((100vw - 1440px) / 2));
-    gap: 7px;
-    padding: 0 15px 0 12px;
-    border-radius: 999px;
-    font-size: 0.82rem;
-    font-weight: 650;
-    letter-spacing: 0.04em;
-    text-decoration: none;
-}
-
-.back-btn hc-icon,
-.theme-toggle hc-icon {
-    width: 20px;
-    height: 20px;
-}
-
-.theme-toggle {
-    right: max(22px, calc((100vw - 1440px) / 2));
-    width: 42px;
-    padding: 0;
-    border-radius: 50%;
-    cursor: pointer;
-}
-
 .player-shell {
     position: absolute;
     top: 50%;
@@ -1009,20 +973,6 @@ a {
 }
 
 @media (max-width: 768px) {
-    .back-btn,
-    .theme-toggle {
-        top: max(14px, env(safe-area-inset-top));
-        height: 40px;
-    }
-
-    .back-btn {
-        left: 15px;
-    }
-
-    .theme-toggle {
-        right: 15px;
-    }
-
     .player-shell {
         position: fixed;
         inset: 0;
