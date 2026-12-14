@@ -1,0 +1,425 @@
+/* Open search canvas built on the shared tonal system. */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    min-width: 320px;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.search-canvas {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: clamp(28px, 5vh, 48px);
+    padding:
+        max(88px, env(safe-area-inset-top))
+        clamp(24px, 4vw, 56px)
+        max(28px, env(safe-area-inset-bottom));
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.search-stage {
+    width: min(840px, 100%);
+    align-self: center;
+    justify-self: center;
+    transform: translateY(-2vh);
+    animation: search-stage-in 0.55s var(--hc-ease-out) both;
+}
+
+@keyframes search-stage-in {
+    from { opacity: 0; transform: translateY(calc(-2vh + 14px)) scale(0.992); }
+    to { opacity: 1; transform: translateY(-2vh); }
+}
+
+.search-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 18px 8px;
+}
+
+.brand-mark {
+    display: block;
+    width: 54px;
+    height: 54px;
+    flex: 0 0 auto;
+    color: var(--hc-on);
+}
+
+.brand-main {
+    fill: currentColor;
+}
+
+.brand-accent {
+    fill: var(--hc-accent);
+}
+
+.brand-copy {
+    min-width: 0;
+}
+
+.brand-name {
+    margin: 0;
+    color: var(--hc-on);
+    font-size: 1.02rem;
+    font-weight: 720;
+    letter-spacing: 0.11em;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.brand-description {
+    margin: 4px 0 0;
+    color: var(--hc-on-2);
+    font-size: 0.74rem;
+    line-height: 1.4;
+}
+
+.search-box {
+    display: flex;
+    width: 100%;
+    height: 76px;
+    align-items: center;
+    gap: 14px;
+    margin: 0;
+    padding: 10px 11px 10px 18px;
+    border-radius: 38px;
+}
+
+.engine-label {
+    --hc-fill: var(--hc-glass-3);
+    display: inline-flex;
+    height: 34px;
+    flex: 0 0 auto;
+    align-items: center;
+    padding: 0 11px;
+    border-radius: var(--radius-pill);
+    color: var(--hc-on-2);
+    font-size: 0.69rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    background: var(--hc-fill);
+}
+
+.search-ipt {
+    min-width: 0;
+    height: 100%;
+    flex: 1;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    color: var(--hc-on);
+    font: inherit;
+    font-size: 1.13rem;
+    background: transparent;
+}
+
+html.rcitrat-preview .search-box .search-ipt:focus-visible {
+    outline: 0;
+}
+
+.search-ipt::placeholder {
+    color: var(--hc-on-3);
+    opacity: 0.76;
+}
+
+.search-btn {
+    display: inline-flex;
+    width: 52px;
+    height: 52px;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.search-btn hc-icon {
+    width: 22px;
+    height: 22px;
+}
+
+.quick-access {
+    width: min(1240px, 100%);
+    align-self: end;
+    justify-self: center;
+}
+
+.quick-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 11px;
+    padding: 0 3px;
+}
+
+.quick-header h2 {
+    margin: 0;
+    color: var(--hc-on);
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.quick-header span {
+    color: var(--hc-on-3);
+    font-family: "SFMono-Regular", "Cascadia Mono", monospace;
+    font-size: 0.63rem;
+}
+
+.quick-links {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.pin-item {
+    --hc-fill: var(--hc-glass-2);
+    display: grid;
+    min-width: 0;
+    min-height: 74px;
+    grid-template-columns: 36px minmax(0, 1fr);
+    align-items: center;
+    gap: 9px;
+    padding: 10px;
+    border-radius: var(--radius-lg);
+    color: var(--hc-on);
+    text-decoration: none;
+    background: var(--hc-fill);
+    backdrop-filter: var(--hc-glass-blur);
+    -webkit-backdrop-filter: var(--hc-glass-blur);
+    box-shadow:
+        0 0 8px 2px color-mix(in oklab, var(--hc-fill) 60%, transparent),
+        0 0 28px 8px color-mix(in oklab, var(--hc-fill) 24%, transparent);
+    transition:
+        --hc-fill var(--hc-duration-normal) var(--hc-ease),
+        background-color var(--hc-duration-normal) var(--hc-ease),
+        transform var(--hc-duration-fast) var(--hc-ease);
+}
+
+.pin-item:hover,
+.pin-item:focus-visible {
+    --hc-fill: var(--hc-glass-4);
+    background: var(--hc-fill);
+    transform: translateY(-3px);
+}
+
+.pin-icon {
+    position: relative;
+    display: flex;
+    width: 36px;
+    height: 36px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 10px;
+    color: var(--hc-on-2);
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: var(--hc-surface-3);
+}
+
+.pin-icon img {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    padding: 6px;
+    border-radius: inherit;
+    background: var(--hc-surface-3);
+    object-fit: contain;
+}
+
+.pin-copy {
+    min-width: 0;
+}
+
+.pin-copy strong,
+.pin-copy small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pin-copy strong {
+    font-size: 0.8rem;
+    font-weight: 650;
+}
+
+.pin-copy small {
+    margin-top: 3px;
+    color: var(--hc-on-2);
+    font-size: 0.61rem;
+}
+
+@media (max-width: 1040px) and (min-width: 769px) {
+    .quick-links {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .search-canvas {
+        position: fixed;
+        inset: 0;
+        display: block;
+        padding:
+            calc(env(safe-area-inset-top, 0px) + 72px)
+            18px
+            calc(env(safe-area-inset-bottom, 0px) + 24px);
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .search-canvas::before {
+        position: absolute;
+        top: calc(env(safe-area-inset-top, 0px) + 13px);
+        left: 50%;
+        width: 38px;
+        height: 4px;
+        border-radius: var(--radius-pill);
+        background: var(--hc-on-3);
+        content: "";
+        opacity: 0.45;
+        transform: translateX(-50%);
+    }
+
+    .search-stage {
+        width: 100%;
+        margin-top: clamp(18px, 7vh, 54px);
+        transform: none;
+        animation-name: search-stage-mobile-in;
+    }
+
+    @keyframes search-stage-mobile-in {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: none; }
+    }
+
+    .search-brand {
+        gap: 11px;
+        margin-bottom: 15px;
+    }
+
+    .brand-mark {
+        width: 46px;
+        height: 46px;
+    }
+
+    .brand-name {
+        font-size: 0.9rem;
+    }
+
+    .brand-description {
+        font-size: 0.69rem;
+    }
+
+    .search-box {
+        height: 60px;
+        gap: 9px;
+        padding: 7px 8px 7px 12px;
+        border-radius: 30px;
+    }
+
+    .engine-label {
+        height: 30px;
+        padding: 0 9px;
+        font-size: 0.64rem;
+    }
+
+    .search-ipt {
+        font-size: 1rem;
+    }
+
+    .search-btn {
+        width: 46px;
+        height: 46px;
+    }
+
+    .search-btn hc-icon {
+        width: 20px;
+        height: 20px;
+    }
+
+    .quick-access {
+        width: 100%;
+        margin-top: 30px;
+    }
+
+    .quick-header {
+        margin-bottom: 10px;
+    }
+
+    .quick-links {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .pin-item {
+        min-height: 72px;
+        padding: 10px 11px;
+    }
+
+    .pin-item:hover,
+    .pin-item:focus-visible {
+        transform: none;
+    }
+
+    .pin-copy strong {
+        font-size: 0.82rem;
+    }
+
+    .pin-copy small {
+        font-size: 0.63rem;
+    }
+}
+
+@media (max-width: 350px) {
+    .search-canvas {
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+
+    .engine-label {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

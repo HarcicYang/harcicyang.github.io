@@ -1100,13 +1100,6 @@ html.rcitrat-preview :is(.glass-btn, .school-btn, .sickof-btn) {
     font-size: 0.93rem;
 }
 
-/* Search shortcuts. */
-html.rcitrat-preview .pin-container {
-    gap: 0.45rem;
-    padding: 0.55rem;
-    max-height: 128px;
-}
-
 /* Gallery and utility pages. */
 html.rcitrat-preview :is(.gallery-header, .sickof-header, .article-header) {
     padding-bottom: 0.85rem;
