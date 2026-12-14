@@ -593,11 +593,10 @@ html.rcitrat-preview #title {
 }
 html.rcitrat-preview .post-body blockquote,
 html.rcitrat-preview .post-body details {
-    border-color: transparent;
-    background: color-mix(in oklab, var(--hc-primary-container) 18%, transparent);
-    box-shadow: 0 0 22px -12px color-mix(in oklab, var(--hc-primary-container) 42%, transparent);
+    border-color: color-mix(in oklab, var(--hc-primary) 18%, transparent);
+    background: color-mix(in oklab, var(--hc-primary-container) 16%, var(--hc-glass-3));
+    box-shadow: none;
 }
-html.rcitrat-preview .post-body pre,
 html.rcitrat-preview .config-code {
     --hc-fill: var(--hc-glass-3);
     background: var(--hc-fill);
@@ -606,12 +605,19 @@ html.rcitrat-preview .config-code {
         0 0 8px 2px color-mix(in oklab, var(--hc-fill) 58%, transparent),
         0 0 24px 7px color-mix(in oklab, var(--hc-fill) 20%, transparent);
 }
+html.rcitrat-preview .post-body pre {
+    --hc-fill: var(--ctp-base);
+    background: var(--ctp-base);
+    border-color: var(--ctp-surface1);
+    color: var(--ctp-text);
+}
 html.rcitrat-preview .post-body code {
-    background: color-mix(in oklab, var(--hc-accent) 14%, transparent);
-    color: var(--hc-on);
+    background: var(--ctp-surface0);
+    color: var(--ctp-text);
 }
 html.rcitrat-preview .post-body pre code {
     background: transparent;
+    color: inherit;
 }
 html.rcitrat-preview .post-body hr {
     background: color-mix(in oklab, var(--hc-on) 16%, transparent);
@@ -624,8 +630,8 @@ html.rcitrat-preview .post-body td {
     border-color: color-mix(in oklab, var(--hc-on) 14%, transparent);
 }
 html.rcitrat-preview .post-body .markdown-alert {
-    border-color: transparent;
-    background: color-mix(in oklab, var(--alert-color, var(--hc-accent)) 12%, transparent);
+    border-color: color-mix(in oklab, var(--alert-color, var(--hc-accent)) 24%, transparent);
+    background: color-mix(in oklab, var(--alert-color, var(--hc-accent)) 8%, var(--hc-glass-3));
 }
 html.rcitrat-preview .post-toc {
     scrollbar-color: var(--hc-accent) transparent;
@@ -1049,6 +1055,9 @@ html.rcitrat-preview body {
 html.rcitrat-preview :is(h1, h2, h3, h4, h5, h6) {
     line-height: var(--hc-line-tight);
     text-wrap: balance;
+}
+html.rcitrat-preview .post-body :is(h1, h2, h3, h4, h5, h6) {
+    line-height: 1.4;
 }
 html.rcitrat-preview p { text-wrap: pretty; }
 html.rcitrat-preview :is(.glass-input, .school-input, .sickof-input) {

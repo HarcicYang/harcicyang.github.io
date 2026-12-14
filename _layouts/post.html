@@ -8,9 +8,44 @@
     <title>{{ page.title }} — Harcic's Blog</title>
     <link rel="icon" type="image/svg+xml" href="/resource/favicon.svg">
     <link rel="stylesheet" href="/resource/theme.css?v=rcitrat-site-28">
-    <link rel="stylesheet" href="/resource/syntax.css?v=2">
+    <link rel="stylesheet" href="/resource/syntax.css?v=3">
     <link rel="stylesheet" href="/resource/giscus-comments.css?v=1">
     <style>
+        @font-face {
+            font-family: "LXGW Neo ZhiSong";
+            src: url("/resource/fonts/LXGWNeoZhiSong-subset.woff2") format("woff2");
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: "JetBrains Mono";
+            src: url("/resource/fonts/JetBrainsMono-Regular.woff2") format("woff2");
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: "JetBrains Mono";
+            src: url("/resource/fonts/JetBrainsMono-Bold.woff2") format("woff2");
+            font-style: normal;
+            font-weight: 700;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: "JetBrains Mono";
+            src: url("/resource/fonts/JetBrainsMono-Italic.woff2") format("woff2");
+            font-style: italic;
+            font-weight: 400;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: "JetBrains Mono";
+            src: url("/resource/fonts/JetBrainsMono-BoldItalic.woff2") format("woff2");
+            font-style: italic;
+            font-weight: 700;
+            font-display: swap;
+        }
         .page-scroll { overflow-x: hidden; }
         .reading-background-shade {
             position: fixed;
@@ -185,6 +220,22 @@
         .post-toc-h5 a { padding-left: 1.95rem; font-size: 0.8rem; }
         .post-toc-h6 a { padding-left: 2.4rem; font-size: 0.78rem; }
         .post-body {
+            /* Catppuccin hierarchy, tinted by the background-seeded site palette. */
+            --ctp-text: var(--hc-on);
+            --ctp-subtext: var(--hc-on-2);
+            --ctp-overlay: var(--hc-on-3);
+            --ctp-surface0: color-mix(in oklab, var(--hc-surface-3) 94%, var(--hc-accent) 6%);
+            --ctp-surface1: color-mix(in oklab, var(--hc-surface-4) 88%, var(--hc-accent) 12%);
+            --ctp-base: color-mix(in oklab, var(--hc-surface-2) 92%, var(--hc-accent) 8%);
+            --ctp-mauve: var(--hc-accent);
+            --ctp-green: color-mix(in oklab, #a6e3a1 82%, var(--hc-accent) 18%);
+            --ctp-peach: color-mix(in oklab, #fab387 84%, var(--hc-accent) 16%);
+            --ctp-blue: color-mix(in oklab, var(--hc-accent) 70%, var(--hc-on) 30%);
+            --ctp-red: color-mix(in oklab, #f38ba8 84%, var(--hc-accent) 16%);
+            --ctp-yellow: color-mix(in oklab, #f9e2af 84%, var(--hc-accent) 16%);
+            --ctp-sky: color-mix(in oklab, var(--hc-accent) 55%, var(--hc-on) 45%);
+            --ctp-pink: color-mix(in oklab, var(--hc-accent) 78%, var(--hc-on) 22%);
+            --ctp-teal: color-mix(in oklab, var(--hc-accent) 45%, #94e2d5 55%);
             min-width: 0;
             background: var(--box-color);
             border-radius: var(--radius-lg);
@@ -195,13 +246,29 @@
             margin-bottom: 2rem;
             line-height: 1.85;
             font-size: 1rem;
+            font-family: "LXGW Neo ZhiSong", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
+        }
+        html[data-theme="light"] .post-body {
+            --ctp-green: color-mix(in oklab, #40a02b 82%, var(--hc-accent) 18%);
+            --ctp-peach: color-mix(in oklab, #fe640b 84%, var(--hc-accent) 16%);
+            --ctp-red: color-mix(in oklab, #d20f39 84%, var(--hc-accent) 16%);
+            --ctp-yellow: color-mix(in oklab, #df8e1d 84%, var(--hc-accent) 16%);
+            --ctp-teal: color-mix(in oklab, var(--hc-accent) 45%, #179299 55%);
         }
         .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
             scroll-margin-top: 1.4rem;
         }
-        .post-body h1 { font-size: 1.7rem; margin: 1.8rem 0 0.8rem; }
-        .post-body h2 { font-size: 1.4rem; margin: 1.6rem 0 0.7rem; }
-        .post-body h3 { font-size: 1.15rem; margin: 1.3rem 0 0.6rem; }
+        .post-body h1 { font-size: 1.7rem; margin: 2rem 0 0.7rem; }
+        .post-body h2 { font-size: 1.4rem; margin: 1.7rem 0 0.6rem; }
+        .post-body h3 { font-size: 1.15rem; margin: 1.4rem 0 0.5rem; }
+        .post-body h4 { font-size: 1.02rem; margin: 1.2rem 0 0.45rem; }
+        .post-body h5 { font-size: 0.96rem; margin: 1.1rem 0 0.4rem; }
+        .post-body h6 { font-size: 0.91rem; margin: 1rem 0 0.35rem; }
+        .post-body :is(blockquote, details, .markdown-alert) > :is(h1, h2, h3, h4, h5, h6):first-child,
+        .post-body .markdown-alert-title + :is(h1, h2, h3, h4, h5, h6),
+        .post-body details > summary + :is(h1, h2, h3, h4, h5, h6) {
+            margin-top: 0;
+        }
         .post-body p { margin-bottom: 0.9rem; }
         .post-body p,
         .post-body li,
@@ -215,36 +282,72 @@
         .post-body li { margin-bottom: 0.3rem; }
         .post-body a { color: var(--ac-btn-color); text-decoration: underline; text-underline-offset: 2px; }
         .post-body blockquote {
-            border-left: 3px solid var(--ac-btn-color);
-            padding: 0.4rem 1rem;
+            border: 1px solid rgba(var(--primary-rgb), 0.16);
+            padding: 0.85rem 1rem;
             margin: 1rem 0;
             background: rgba(var(--primary-rgb), 0.06);
-            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-            opacity: 0.85;
+            border-radius: var(--radius-md);
         }
         .post-body code {
-            background: rgba(var(--primary-rgb), 0.1);
+            background: var(--ctp-surface0);
+            color: var(--ctp-text);
             padding: 0.15rem 0.4rem;
             border-radius: 4px;
             font-size: 0.9em;
-            font-family: "Cascadia Code", "Fira Code", "JetBrains Mono", monospace;
+        }
+        .post-body code,
+        .post-body pre {
+            font-family: "JetBrains Mono", "Cascadia Code", "Fira Code", ui-monospace, SFMono-Regular, Consolas, monospace;
         }
         .post-body pre {
-            background: rgba(0,0,0,0.35);
+            color: var(--ctp-text);
+            background: var(--ctp-base);
             border-radius: var(--radius-md);
             padding: 1rem 1.2rem;
             overflow-x: auto;
             margin: 1rem 0;
-            border: 1px solid rgba(var(--primary-rgb), 0.1);
+            border: 1px solid var(--ctp-surface1);
+            scrollbar-color: auto;
+            scrollbar-width: auto;
+        }
+        .post-body pre::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .post-body pre::-webkit-scrollbar-track,
+        .post-body pre::-webkit-scrollbar-corner {
+            background: transparent;
+        }
+        .post-body pre::-webkit-scrollbar-thumb {
+            background: var(--ctp-mauve);
+            border-radius: var(--radius-pill);
+        }
+        .post-body pre::-webkit-scrollbar-button,
+        .post-body pre::-webkit-scrollbar-button:horizontal:decrement,
+        .post-body pre::-webkit-scrollbar-button:horizontal:increment,
+        .post-body pre::-webkit-scrollbar-button:vertical:decrement,
+        .post-body pre::-webkit-scrollbar-button:vertical:increment {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+            background: transparent !important;
+            -webkit-appearance: none;
+        }
+        @supports not selector(::-webkit-scrollbar) {
+            .post-body pre {
+                scrollbar-color: var(--ctp-mauve) transparent;
+                scrollbar-width: thin;
+            }
         }
         [data-theme="light"] .post-body pre {
-            color: #24292f;
-            background: rgba(255, 255, 255, 0.62);
-            border-color: rgba(var(--primary-rgb), 0.14);
+            color: var(--ctp-text);
+            background: var(--ctp-base);
+            border-color: var(--ctp-surface1);
             box-shadow: 0 8px 24px rgba(69, 89, 109, 0.1);
         }
         .post-body pre code {
             background: none;
+            color: inherit;
             padding: 0;
             font-size: 0.88rem;
         }
@@ -262,8 +365,7 @@
             margin: 1rem 0;
             padding: 0.9rem 1.1rem;
             border: 1px solid rgba(var(--primary-rgb), 0.16);
-            border-left: 3px solid rgba(var(--primary-rgb), 0.65);
-            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            border-radius: var(--radius-md);
             background: rgba(var(--primary-rgb), 0.05);
         }
         .post-body summary {
@@ -289,22 +391,60 @@
         .post-body .markdown-alert {
             margin: 1rem 0;
             padding: 0.85rem 1rem 0.85rem 1.1rem;
-            border-left: 3px solid var(--alert-color, var(--ac-btn-color));
-            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-            background: var(--alert-bg, rgba(var(--primary-rgb), 0.06));
+            border: 1px solid color-mix(in srgb, var(--alert-color, var(--ac-btn-color)) 24%, transparent);
+            border-radius: var(--radius-md);
+            background: color-mix(in srgb, var(--alert-color, var(--ac-btn-color)) 8%, var(--hc-glass-3));
+        }
+        .post-body blockquote,
+        .post-body details,
+        .post-body .markdown-alert {
+            position: relative;
+        }
+        .post-body blockquote::before,
+        .post-body details::before,
+        .post-body .markdown-alert::before {
+            content: "";
+            position: absolute;
+            top: calc(var(--radius-md) + 0.15rem);
+            bottom: calc(var(--radius-md) + 0.15rem);
+            left: 0;
+            width: 3px;
+            border-radius: var(--radius-pill);
+            background: var(--ac-btn-color);
+            pointer-events: none;
+        }
+        .post-body .markdown-alert::before {
+            background: var(--alert-color, var(--ac-btn-color));
         }
         .post-body .markdown-alert-title {
+            display: flex;
+            align-items: center;
+            gap: 0.48rem;
+            line-height: 1.35;
             font-weight: 700;
-            margin-bottom: 0.4rem;
+            margin-bottom: 0.5rem;
             color: var(--alert-color, var(--ac-btn-color));
+        }
+        .post-body .markdown-alert-title hc-icon {
+            display: inline-flex;
+            width: 1.1em;
+            height: 1.1em;
+            font-size: 1.1em;
+            flex: none;
+        }
+        .post-body .markdown-alert-title hc-icon .ic {
+            width: 100%;
+            height: 100%;
+            stroke-width: 1.9;
         }
         .post-body .markdown-alert p { margin-bottom: 0.4rem; }
         .post-body .markdown-alert p:last-child { margin-bottom: 0; }
-        .markdown-alert-note { --alert-color: #5eb1ff; --alert-bg: rgba(70, 145, 255, 0.1); }
-        .markdown-alert-tip { --alert-color: #58d697; --alert-bg: rgba(50, 200, 130, 0.1); }
-        .markdown-alert-important { --alert-color: #b58cff; --alert-bg: rgba(135, 95, 245, 0.12); }
-        .markdown-alert-warning { --alert-color: #f0b052; --alert-bg: rgba(225, 165, 70, 0.12); }
-        .markdown-alert-caution { --alert-color: #f07b6b; --alert-bg: rgba(235, 100, 80, 0.12); }
+        .markdown-alert-note { --alert-color: var(--ctp-blue); }
+        .markdown-alert-tip { --alert-color: var(--ctp-green); }
+        .markdown-alert-important { --alert-color: var(--ctp-mauve); }
+        .markdown-alert-warning { --alert-color: var(--ctp-yellow); }
+        .markdown-alert-caution { --alert-color: var(--ctp-red); }
+        .markdown-alert-custom { --alert-color: var(--ctp-blue); }
 
         .post-body table {
             width: 100%;
@@ -385,7 +525,7 @@
         }
     </style>
     <link rel="stylesheet" href="/resource/rcitrat/tokens.css?v=rcitrat-site-28">
-    <link rel="stylesheet" href="/resource/rcitrat/surfaces.css?v=rcitrat-site-28">
+    <link rel="stylesheet" href="/resource/rcitrat/surfaces.css?v=rcitrat-site-30">
     <link rel="stylesheet" href="/resource/rcitrat/icons.css?v=rcitrat-site-28">
     <script src="/resource/rcitrat/color.js?v=rcitrat-site-28"></script>
 </head>
@@ -439,8 +579,8 @@
     </div>
     </div>
 
-<script type="module" src="/resource/blog-renderer.js"></script>
-    <script src="/resource/rcitrat/icons.js?v=rcitrat-site-28"></script>
+<script type="module" src="/resource/blog-renderer.js?v=2"></script>
+    <script src="/resource/rcitrat/icons.js?v=rcitrat-site-29"></script>
     <script src="/resource/rcitrat/site.js?v=rcitrat-site-28"></script>
     <script src="/resource/theme.js?v=rcitrat-site-28"></script>
     <script src="/resource/giscus-comments.js?v=2"></script>

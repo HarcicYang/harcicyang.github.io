@@ -12,7 +12,14 @@
         warning: "警告",
         caution: "注意"
     };
-    var ALERT_RE = /^\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*/i;
+    var ALERT_ICONS = {
+        note: "note",
+        tip: "tip",
+        important: "important",
+        warning: "warning",
+        caution: "caution"
+    };
+    var ALERT_RE = /^\s*\[!([^\]\r\n]+)\]\s*/i;
     var MERMAID_CDN = "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
 
     function stripAlertMarker(paragraph) {
@@ -153,13 +160,23 @@
             var match = firstParagraph.textContent.match(ALERT_RE);
             if (!match) return;
 
-            var key = match[1].toLowerCase();
+            var name = match[1].trim();
+            var key = name.toLowerCase();
+            var known = Object.prototype.hasOwnProperty.call(ALERT_LABELS, key);
             var alert = document.createElement("div");
-            alert.className = "markdown-alert markdown-alert-" + key;
+            alert.className = "markdown-alert markdown-alert-" + (known ? key : "custom");
 
             var title = document.createElement("div");
             title.className = "markdown-alert-title";
-            title.textContent = ALERT_LABELS[key] || match[1];
+
+            var icon = document.createElement("hc-icon");
+            icon.setAttribute("name", ALERT_ICONS[key] || "notice");
+            icon.setAttribute("aria-hidden", "true");
+
+            var label = document.createElement("span");
+            label.textContent = ALERT_LABELS[key] || name;
+            title.appendChild(icon);
+            title.appendChild(label);
             alert.appendChild(title);
 
             stripAlertMarker(firstParagraph);
