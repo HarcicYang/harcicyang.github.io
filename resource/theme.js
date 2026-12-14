@@ -1,4 +1,4 @@
-/* Shared: background-seeded tonal theme, theme toggle, loader and toast. */
+/* Shared: background-seeded tonal theme, theme toggle and toast. */
 (function() {
     var html = document.documentElement;
     var style = html.style;
@@ -27,16 +27,6 @@
             window.RcitratColor.applyMode(html.getAttribute("data-theme") === "light" ? "light" : "dark");
         }
     };
-    var setAccentPair = function(dark, light, background) {
-        accentDark = dark;
-        accentLight = light;
-        var colors = html.getAttribute("data-theme") === "light" ? accentLight : accentDark;
-        applyAccent(colors[0], colors[1], colors[2]);
-        if (window.RcitratColor) {
-            window.RcitratColor.setSeedPair(dark, light, background);
-        }
-    };
-
     /* --- Toast container --- */
     var toastContainer = document.getElementById("toast-container");
     if (!toastContainer) {
@@ -63,24 +53,6 @@
             setTimeout(function() { t.remove(); }, 300);
         }, 2500);
     };
-
-    /* --- Page Loader --- */
-    var loader = document.getElementById("page-loader");
-    if (!loader) {
-        loader = document.createElement("div");
-        loader.id = "page-loader";
-        loader.innerHTML = '<div class="loader-ring"></div>';
-        document.body.insertBefore(loader, document.body.firstChild);
-    }
-    var hideLoader = function() {
-        setTimeout(function() { loader.classList.add("hidden"); }, 180);
-    };
-    if (document.readyState === "complete") hideLoader();
-    else {
-        document.addEventListener("DOMContentLoaded", hideLoader, { once: true });
-        window.addEventListener("load", hideLoader, { once: true });
-    }
-    setTimeout(function() { loader.classList.add("hidden"); }, 8000);
 
     /* --- Theme Toggle --- */
     var saved = "dark";
@@ -117,35 +89,16 @@
         });
     }
 
-    /* --- Random Background + Accent --- */
+    /* --- Session Background --- */
     var loadBg = function() {
-        var seed = Math.floor(Math.random() * 1000);
-        fetch(assetBase + "/resource/backgrounds/list.json", { cache: "no-store" })
-            .then(function(r) { return r.json(); })
-            .then(function(data) {
-                var list = data.backgrounds;
-                if (list && list.length) {
-                    var pick = list[Math.floor(Math.random() * list.length)];
-                    style.setProperty("--bg-image", "url('" + assetBase + "/resource/backgrounds/" + pick.file + "?v=" + seed + "')");
-                    if (pick.accentDark && pick.accentDark.length === 3 && pick.accentLight && pick.accentLight.length === 3) {
-                        setAccentPair(pick.accentDark, pick.accentLight, pick.file);
-                    } else if (pick.accent && pick.accent.length === 3) {
-                        setAccentPair(pick.accent, pick.accent, pick.file);
-                    }
-                }
-            })
-            .catch(function() {
-                style.setProperty("--bg-image", "url('" + assetBase + "/resource/backgrounds/13.webp')");
-                setAccentPair([25, 73, 133], [18, 61, 112], "13.webp");
-            });
+        if (window.RcitratColor) return window.RcitratColor.restore();
+        style.setProperty("--bg-image", "url('" + assetBase + "/resource/backgrounds/13.webp')");
     };
     window.loadBg = loadBg;
-    loadBg();
 
     /* --- bfcache recovery --- */
     window.addEventListener("pageshow", function(e) {
         if (e.persisted) {
-            if (window.RcitratColor) window.RcitratColor.restore();
             loadBg();
         }
     });

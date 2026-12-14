@@ -4,13 +4,26 @@
 
     var STORAGE_KEY = "rcitrat.seed";
     var THEME_KEY = "theme";
-    var FALLBACK = {
-        dark: [25, 73, 133],
-        light: [18, 61, 112],
-        background: "13.webp"
-    };
+    var BACKGROUNDS = [
+        { background: "1.webp", dark: [153, 30, 38], light: [131, 22, 29] },
+        { background: "2.webp", dark: [143, 94, 68], light: [127, 79, 54] },
+        { background: "3.webp", dark: [107, 89, 109], light: [93, 76, 96] },
+        { background: "4.webp", dark: [117, 126, 189], light: [58, 60, 85] },
+        { background: "5.webp", dark: [158, 91, 144], light: [144, 77, 130] },
+        { background: "6.webp", dark: [189, 117, 150], light: [84, 70, 76] },
+        { background: "7.webp", dark: [96, 90, 161], light: [79, 71, 132] },
+        { background: "8.webp", dark: [103, 104, 116], light: [94, 95, 107] },
+        { background: "9.webp", dark: [109, 85, 141], light: [88, 67, 114] },
+        { background: "10.webp", dark: [157, 94, 90], light: [132, 68, 62] },
+        { background: "11.webp", dark: [112, 108, 118], light: [102, 98, 109] },
+        { background: "12.webp", dark: [168, 98, 76], light: [153, 88, 67] },
+        { background: "13.webp", dark: [25, 73, 133], light: [18, 61, 112] },
+        { background: "14.webp", dark: [174, 117, 189], light: [94, 82, 99] }
+    ];
+    var FALLBACK = BACKGROUNDS[12];
     var pair = clonePair(FALLBACK);
     var root = document.documentElement;
+    var assetBase = (window.RCITRAT_ASSET_BASE || "").replace(/\/$/, "");
 
     function clamp(value, low, high) {
         return Math.min(high, Math.max(low, value));
@@ -30,8 +43,12 @@
         });
     }
 
-    function safeStorage() {
+    function safeLocalStorage() {
         try { return window.localStorage; } catch (error) { return null; }
+    }
+
+    function safeSessionStorage() {
+        try { return window.sessionStorage; } catch (error) { return safeLocalStorage(); }
     }
 
     function toLinear(channel) {
@@ -153,27 +170,51 @@
     }
 
     function currentMode() {
-        var storage = safeStorage();
+        var storage = safeLocalStorage();
         var saved = storage ? storage.getItem(THEME_KEY) : null;
         return saved === "light" ? "light" : "dark";
     }
 
+    function knownBackground(file) {
+        return BACKGROUNDS.some(function (item) { return item.background === file; });
+    }
+
     function readStoredPair() {
-        var storage = safeStorage();
+        var storage = safeSessionStorage();
         if (!storage) return clonePair(FALLBACK);
         try {
             var value = JSON.parse(storage.getItem(STORAGE_KEY));
-            if (!value || !validRgb(value.dark) || !validRgb(value.light)) return clonePair(FALLBACK);
+            if (!value || !validRgb(value.dark) || !validRgb(value.light) || !knownBackground(value.background)) {
+                throw new Error("invalid seed");
+            }
             return clonePair(value);
         } catch (error) {
-            return clonePair(FALLBACK);
+            var picked = clonePair(BACKGROUNDS[Math.floor(Math.random() * BACKGROUNDS.length)] || FALLBACK);
+            try { storage.setItem(STORAGE_KEY, JSON.stringify(picked)); } catch (_) {}
+            return picked;
         }
     }
 
     function writeStoredPair(value) {
-        var storage = safeStorage();
+        var storage = safeSessionStorage();
         if (!storage) return;
         try { storage.setItem(STORAGE_KEY, JSON.stringify(value)); } catch (error) { /* storage is optional */ }
+    }
+
+    function backgroundUrl(file) {
+        var viewportWidth = Math.max(
+            window.innerWidth || 0,
+            window.screen && window.screen.width ? window.screen.width : 0
+        ) || 1280;
+        var targetWidth = Math.ceil(viewportWidth * Math.min(window.devicePixelRatio || 1, 2));
+        var width = targetWidth <= 960 ? 960 : targetWidth <= 1920 ? 1920 : 2560;
+        var filename = file.replace(/\.webp$/, "-" + width + ".webp");
+        return assetBase + "/resource/backgrounds/" + filename;
+    }
+
+    function applyBackground() {
+        if (root.hasAttribute("data-playing")) return;
+        root.style.setProperty("--bg-image", "url('" + backgroundUrl(pair.background) + "')");
     }
 
     function applyLegacyChannels(rgb, palette) {
@@ -217,31 +258,38 @@
         return palette;
     }
 
-    function backgroundFromStyle() {
-        var value = root.style.getPropertyValue("--bg-image") || "";
-        var match = /backgrounds\/([^"')?]+)/.exec(value);
-        return match ? match[1] : pair.background;
-    }
-
     function setSeedPair(dark, light, background) {
         if (validRgb(dark) && validRgb(light)) {
             pair = clonePair({
                 dark: dark,
                 light: light,
-                background: background || backgroundFromStyle()
+                background: knownBackground(background) ? background : pair.background
             });
             writeStoredPair(pair);
         }
         return applyMode(currentMode());
     }
 
+    function setTransientPair(dark, light) {
+        if (validRgb(dark) && validRgb(light)) {
+            pair = clonePair({
+                dark: dark,
+                light: light,
+                background: pair.background
+            });
+        }
+        return applyMode(currentMode());
+    }
+
     function restore() {
         pair = readStoredPair();
+        applyBackground();
         return applyMode(currentMode());
     }
 
     window.RcitratColor = {
         setSeedPair: setSeedPair,
+        setTransientPair: setTransientPair,
         applyMode: applyMode,
         restore: restore,
         getCurrentSeed: function () { return clonePair(pair); }
@@ -250,6 +298,16 @@
     window.addEventListener("storage", function (event) {
         if (event.key === THEME_KEY || event.key === STORAGE_KEY || event.key === null) restore();
     });
+
+    var resizeQueued = false;
+    window.addEventListener("resize", function () {
+        if (resizeQueued) return;
+        resizeQueued = true;
+        requestAnimationFrame(function () {
+            resizeQueued = false;
+            applyBackground();
+        });
+    }, { passive: true });
 
     restore();
 })();

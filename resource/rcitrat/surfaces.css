@@ -1,5 +1,30 @@
 /* Tonal Borderless: translucent surfaces with one shared small blur radius. */
 
+@view-transition {
+    navigation: auto;
+}
+
+html.rcitrat-preview .theme-toggle {
+    view-transition-name: hc-theme-toggle;
+}
+
+html.rcitrat-preview .back-btn {
+    view-transition-name: hc-back;
+}
+
+::view-transition-group(root),
+::view-transition-group(hc-theme-toggle),
+::view-transition-group(hc-back) {
+    animation-duration: 240ms;
+    animation-timing-function: var(--hc-ease);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 200ms;
+    animation-timing-function: var(--hc-ease);
+}
+
 html.rcitrat-preview body,
 html.rcitrat-preview[data-theme="light"] body {
     background-color: var(--hc-bg) !important;
@@ -895,34 +920,6 @@ html.rcitrat-preview .toast-item.show {
     opacity: 1;
     transform: none;
 }
-html.rcitrat-preview #page-loader {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--hc-bg);
-    transition: opacity var(--hc-duration-normal) var(--hc-ease),
-                visibility var(--hc-duration-normal) var(--hc-ease);
-}
-html.rcitrat-preview #page-loader.hidden {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
-html.rcitrat-preview #page-loader .loader-ring {
-    width: 42px;
-    height: 42px;
-    border: 3px solid color-mix(in oklab, var(--hc-on) 18%, transparent);
-    border-top-color: var(--hc-accent);
-    border-radius: 50%;
-    animation: hc-loader-spin 0.7s linear infinite;
-}
-@keyframes hc-loader-spin {
-    to { transform: rotate(360deg); }
-}
-
 /* Preserve the existing theme-toggle hover motion while using tonal materials. */
 html.rcitrat-preview .theme-toggle {
     transition:
@@ -1193,6 +1190,14 @@ html.rcitrat-preview .msg-bubble {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(root),
+    ::view-transition-group(hc-theme-toggle),
+    ::view-transition-group(hc-back),
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation-duration: .01ms !important;
+    }
+
     html.rcitrat-preview .hub-stage,
     html.rcitrat-preview .module-track,
     html.rcitrat-preview .hub-rail,

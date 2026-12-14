@@ -256,24 +256,6 @@ body::before {
     animation: cardReveal 0.5s ease forwards;
 }
 
-/* ===== Page Loader ===== */
-#page-loader {
-    position: fixed; inset: 0; z-index: 9999;
-    display: flex; align-items: center; justify-content: center;
-    background: #0a0a0a;
-    transition: opacity 0.4s ease, visibility 0.4s ease;
-}
-#page-loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-#page-loader .loader-ring {
-    width: 42px; height: 42px;
-    border: 3px solid rgba(127,127,127,0.2);
-    border-top-color: var(--ac-btn-color);
-    border-radius: 50%;
-    animation: spin 0.7s linear infinite;
-}
-@keyframes spin { to { transform: rotate(360deg); } }
-[data-theme="light"] #page-loader { background: #e8ecf1; }
-
 /* ===== Inline spinner ===== */
 .inline-spinner {
     display: inline-block;
@@ -285,6 +267,7 @@ body::before {
     vertical-align: middle;
     margin-right: 0.4rem;
 }
+@keyframes spin { to { transform: rotate(360deg); } }
 
 /* ===== Toast ===== */
 #toast-container {
