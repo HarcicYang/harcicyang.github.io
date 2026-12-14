@@ -214,7 +214,7 @@
     }
 
     function applyBackground() {
-        if (root.hasAttribute("data-playing")) return;
+        if (root.hasAttribute("data-playing") || root.hasAttribute("data-cover-background")) return;
         root.style.setProperty("--bg-image", "url('" + backgroundUrl(pair.background) + "')");
     }
 

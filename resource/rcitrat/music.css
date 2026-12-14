@@ -1,15 +1,15 @@
 /* Music player components built on the shared tonal system. */
 
 @font-face {
-    font-family: "Morrow Entry Serif";
-    src: url("/morrow/fonts/morrow-serif-sc.woff2") format("woff2");
+    font-family: "LXGW Neo ZhiSong";
+    src: url("/resource/fonts/LXGWNeoZhiSong-subset.woff2") format("woff2");
     font-style: normal;
     font-weight: 400;
     font-display: swap;
 }
 
 html.rcitrat-preview .player-shell {
-    --player-display: "Morrow Entry Serif", "Noto Serif CJK SC", "Songti SC", Georgia, serif;
+    --player-display: "LXGW Neo ZhiSong", "Noto Serif CJK SC", "Noto Serif JP", "Songti SC", "SimSun", "Yu Mincho", Georgia, serif;
     --player-sans: "Avenir Next", "Noto Sans SC", "Source Han Sans SC", "PingFang SC", sans-serif;
     --player-mono: "IBM Plex Mono", "SFMono-Regular", "Cascadia Mono", monospace;
     --hc-fill: var(--hc-glass-1);
@@ -23,6 +23,17 @@ html.rcitrat-preview .player-shell {
     box-shadow:
         0 0 14px 4px color-mix(in oklab, var(--hc-fill) 86%, transparent),
         0 0 40px 10px color-mix(in oklab, var(--hc-fill) 30%, transparent);
+}
+
+html.rcitrat-preview[data-cover-background] body::before {
+    background-image:
+        linear-gradient(
+            color-mix(in oklab, #070b0d 58%, transparent),
+            color-mix(in oklab, #070b0d 72%, transparent)
+        ),
+        var(--bg-image);
+    filter: blur(24px) saturate(1.06) !important;
+    transform: scale(1.08);
 }
 
 html.rcitrat-preview .library {
@@ -484,9 +495,9 @@ a {
     top: 50%;
     left: 50%;
     display: grid;
-    width: min(1440px, calc(100vw - 48px));
-    height: min(860px, calc(100dvh - 108px));
-    min-height: 590px;
+    width: min(1120px, calc(100vw - 160px));
+    height: min(740px, calc(100dvh - 160px));
+    min-height: 520px;
     grid-template-columns: 348px minmax(0, 1fr);
     overflow: hidden;
     transform: translate(-50%, -50%);
@@ -752,7 +763,7 @@ a {
 .track-info h2 {
     max-width: 570px;
     margin: 0;
-    font-size: clamp(2.25rem, 4vw, 4.5rem);
+    font-size: clamp(1.75rem, 2.8vw, 2.5rem);
     font-weight: 600;
     letter-spacing: -0.06em;
     line-height: 0.98;
@@ -972,7 +983,7 @@ a {
 
 @media (max-width: 1080px) and (min-width: 769px) {
     .player-shell {
-        width: calc(100vw - 36px);
+        width: min(960px, calc(100vw - 96px));
         grid-template-columns: 286px minmax(0, 1fr);
     }
 
@@ -993,7 +1004,7 @@ a {
     }
 
     .track-info h2 {
-        font-size: clamp(2rem, 4vw, 3.25rem);
+        font-size: clamp(1.65rem, 2.8vw, 2.4rem);
     }
 }
 
@@ -1193,7 +1204,7 @@ a {
         display: -webkit-box;
         margin: 0;
         overflow: hidden;
-        font-size: clamp(1.42rem, 6.4vw, 2.05rem);
+        font-size: clamp(1.35rem, 5.8vw, 1.9rem);
         line-height: 1.03;
         text-wrap: wrap;
         -webkit-box-orient: vertical;

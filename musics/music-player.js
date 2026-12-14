@@ -163,9 +163,12 @@
     }
 
     function restoreSiteColors() {
-        if (!state.usesCoverColor) return;
+        const root = document.documentElement;
+        if (!state.usesCoverColor && !root.hasAttribute("data-cover-background")) return;
         state.usesCoverColor = false;
+        root.removeAttribute("data-cover-background");
         if (window.RcitratColor) window.RcitratColor.restore();
+        else if (typeof window.loadBg === "function") window.loadBg();
     }
 
     function coverColor(image) {
@@ -192,7 +195,12 @@
         return [red, green, blue].map((channel) => Math.round(channel / count));
     }
 
-    function applyCoverColor(image) {
+    function applyCoverVisual(image, coverUrl) {
+        const root = document.documentElement;
+        const safeUrl = coverUrl.replace(/["\\\r\n]/g, (character) => encodeURIComponent(character));
+        root.style.setProperty("--bg-image", `url("${safeUrl}")`);
+        root.setAttribute("data-cover-background", "true");
+
         if (!window.RcitratColor) return;
         const rgb = coverColor(image);
         if (!rgb) return;
@@ -388,7 +396,7 @@
             ui.coverArt.src = coverUrl;
             ui.coverArt.alt = `${track.title} 的封面`;
             ui.artwork.dataset.hasArt = "true";
-            applyCoverColor(image);
+            applyCoverVisual(image, coverUrl);
             updateMediaSession(track, coverUrl);
         };
         image.src = coverUrl;
