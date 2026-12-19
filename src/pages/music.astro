@@ -1,0 +1,31 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import BackButton from "../components/BackButton.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
+import pageCssUrl from "../styles/pages/music-prank.css?url";
+---
+
+<BaseLayout title="经典老歌送给你">
+    <Fragment slot="head-before-tokens">
+        <link rel="stylesheet" href={pageCssUrl}>
+    </Fragment>
+
+    <BackButton href="/" label="首页" title="返回首页" />
+    <ThemeToggle />
+
+    <div class="play-card" id="play">
+        <hc-icon class="play-icon ic-host" name="play"></hc-icon>
+        <span class="play-text" id="text">点击播放</span>
+        <span class="play-sub">经典老歌送给你</span>
+    </div>
+
+    <script is:inline slot="scripts-before">
+        var c = false;
+        document.getElementById("play").onclick = function() {
+            if (c) return; c = true;
+            this.classList.add("playing");
+            document.getElementById("text").textContent = "你被骗了";
+            new Audio("http://other-player-ri01-sycdn.kuwo.cn/acdcdc0646b8ef8ab358d5911221e9df/64da192f/resource/n2/55/73/2708435384.mp3").play();
+        };
+    </script>
+</BaseLayout>

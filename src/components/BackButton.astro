@@ -1,0 +1,14 @@
+---
+interface Props {
+    href?: string;
+    label?: string;
+    title?: string;
+}
+
+const { href = "/", label = "首页", title } = Astro.props;
+---
+
+<a href={href} class="back-btn ic-host" title={title}>
+    <hc-icon name="back"></hc-icon>
+    <span>{label}</span>
+</a>

@@ -1,0 +1,98 @@
+---
+import themeCssUrl from "../styles/theme.css?url";
+import tokensCssUrl from "../styles/rcitrat/tokens.css?url";
+import surfacesCssUrl from "../styles/rcitrat/surfaces.css?url";
+import iconsCssUrl from "../styles/rcitrat/icons.css?url";
+import colorScriptUrl from "../scripts/rcitrat/color.js?url";
+import IconsScript from "../components/IconsScript.astro";
+import SiteScript from "../components/SiteScript.astro";
+import ThemeScript from "../components/ThemeScript.astro";
+
+interface Props {
+    title: string;
+    lang?: string;
+    dataTheme?: string;
+    viewport?: string;
+    themeColorMode?: "media" | "single" | "chat" | "none";
+    includeFavicon?: boolean;
+    faviconHref?: string;
+    includeThemeCss?: boolean;
+    includeSpeculationRules?: boolean;
+    includeIconsScript?: boolean;
+    includeSiteScript?: boolean;
+    includeThemeScript?: boolean;
+}
+
+const {
+    title,
+    lang = "zh",
+    dataTheme,
+    viewport = "width=device-width, initial-scale=1, viewport-fit=cover",
+    themeColorMode = "media",
+    includeFavicon = true,
+    faviconHref = "/resource/favicon.svg",
+    includeThemeCss = true,
+    includeSpeculationRules = true,
+    includeIconsScript = true,
+    includeSiteScript = true,
+    includeThemeScript = true
+} = Astro.props;
+
+const speculationRules = JSON.stringify({
+    prefetch: [
+        {
+            source: "document",
+            where: {
+                and: [
+                    { selector_matches: "a[href^='/']" },
+                    { not: { href_matches: "/admin/*" } }
+                ]
+            },
+            eagerness: "moderate"
+        }
+    ]
+});
+---
+
+<!DOCTYPE html>
+<html lang={lang} data-theme={dataTheme} class="rcitrat-preview">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content={viewport}>
+    {themeColorMode === "media" && (
+        <>
+            <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+            <meta name="theme-color" content="#e8ecf1" media="(prefers-color-scheme: light)">
+        </>
+    )}
+    {themeColorMode === "chat" && (
+        <>
+            <meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)">
+            <meta name="theme-color" content="#e8ecf1" media="(prefers-color-scheme: light)">
+        </>
+    )}
+    {themeColorMode === "single" && (
+        <meta name="theme-color" content="#111a20">
+    )}
+    <title>{title}</title>
+    {includeFavicon && <link rel="icon" type="image/svg+xml" href={faviconHref}>}
+    {includeThemeCss && <link rel="stylesheet" href={themeCssUrl}>}
+    <slot name="head-before-tokens" />
+    <link rel="stylesheet" href={tokensCssUrl}>
+    <link rel="stylesheet" href={surfacesCssUrl}>
+    <link rel="stylesheet" href={iconsCssUrl}>
+    <slot name="head" />
+    <script is:inline src={colorScriptUrl}></script>
+    {includeSpeculationRules && (
+        <script is:inline type="speculationrules" set:html={speculationRules}></script>
+    )}
+</head>
+<body>
+    <slot />
+    <slot name="scripts-before" />
+    {includeIconsScript && <IconsScript />}
+    {includeSiteScript && <SiteScript />}
+    {includeThemeScript && <ThemeScript />}
+    <slot name="scripts" />
+</body>
+</html>

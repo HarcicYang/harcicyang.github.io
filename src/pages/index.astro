@@ -1,0 +1,390 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
+import homeCssUrl from "../styles/home.css?url";
+---
+
+<BaseLayout title="Harcic's Hub">
+    <Fragment slot="head-before-tokens">
+        <link rel="stylesheet" href={homeCssUrl}>
+    </Fragment>
+
+    <ThemeToggle />
+
+<div class="hub-shell">
+        <header class="hub-top">
+            <div class="hub-brand">
+                <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1920" viewBox="0 0 1920 1920">
+                    <defs><clipPath id="clip-LOGO"><rect width="1920" height="1920"/></clipPath></defs>
+                    <g clip-path="url(#clip-LOGO)">
+                        <g transform="translate(127.376 68.102)">
+                            <rect class="logo-main" width="150" height="1100" transform="translate(952.628 148.113) rotate(60)"/>
+                            <rect class="logo-main" width="150" height="747" transform="translate(503.802 1271.921) rotate(150)"/>
+                            <rect class="logo-main" width="150" height="1400" transform="translate(1659.528 1356.548) rotate(150)"/>
+                            <rect class="logo-main" width="150" height="1400" transform="translate(1511.65 516.523) rotate(60)"/>
+                            <rect class="logo-main" width="150" height="747" transform="translate(1589.725 646.921) rotate(150)"/>
+                            <rect class="logo-sub" width="150" height="458.837" rx="75" transform="translate(1104.114 1166.766) rotate(60)"/>
+                        </g>
+                    </g>
+                </svg>
+                <div class="hub-brand-copy">
+                    <h1 class="hub-title">Harcic's Hub</h1>
+                    <p class="hub-subtitle">鸟为什么会飞？</p>
+                </div>
+            </div>
+
+            <nav class="hub-rail" id="hubRail" aria-label="分区导航">
+                <button class="hub-tab" type="button" data-section="0" data-number="00">00 关于我</button>
+                <button class="hub-tab is-active" type="button" data-section="1" data-number="01" aria-current="true">01 工具</button>
+                <button class="hub-tab" type="button" data-section="2" data-number="02">02 内容</button>
+                <button class="hub-tab" type="button" data-section="3" data-number="03">03 项目</button>
+                <button class="hub-tab" type="button" data-section="4" data-number="04">04 整活</button>
+                <span class="hub-secret-ember" id="hubSecretEmber" aria-hidden="true" hidden></span>
+                <button class="hub-tab hub-tab-secret" id="hubSecretTab" type="button" data-section="5" data-number="05" aria-label="未命名房间" hidden>05</button>
+            </nav>
+
+            <div class="hub-count" id="hubCount" aria-live="polite">01 / 04</div>
+        </header>
+
+        <div class="hub-frame">
+            <main class="hub-stage" id="hubStage" tabindex="0" aria-label="主页分区滚动">
+                <div class="hub-board">
+            <section class="hub-panel" id="aboutPanel" aria-labelledby="panel-title-0">
+                <div class="panel-inner">
+                    <header class="panel-head">
+                        <span class="panel-number">00</span>
+                        <h2 class="panel-title" id="panel-title-0">关于我</h2>
+                        <span class="panel-count">Harcic</span>
+                    </header>
+                    <div class="panel-body about-body">
+                        <div class="about-mark">
+                            <img src="/resource/head.webp?v=github-84220553" alt="Harcic Yang" width="46" height="46">
+                        </div>
+                        <div class="about-copy">
+                            <span class="about-lead">Harcic</span>
+                            <p class="about-desc">在人设之下、一个迷茫的高中生。渴求改变，但暂时对现实无能为力。</p>
+                            <p class="about-desc about-desc-secondary">写代码、做工具，也记录一些仍在生长的想法。这里放着我维护的项目、常用入口和偶尔冒出来的实验。</p>
+                        </div>
+                        <div class="about-tags" aria-label="个人关键词">
+                            <span>代码</span>
+                            <span>创作</span>
+                            <span>折腾</span>
+                        </div>
+                        <nav class="about-links" aria-label="社交链接">
+                            <a class="about-link" href="https://github.com/HarcicYang" target="_blank" rel="me noopener noreferrer" aria-label="GitHub" title="GitHub">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                            </a>
+                            <a class="about-link about-link-bili" href="https://space.bilibili.com/686607596" target="_blank" rel="me noopener noreferrer" aria-label="BiliBili" title="BiliBili">
+                                <svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M450.803484 456.506027l-120.670435 23.103715 10.333298 45.288107 119.454151-23.102578-9.117014-45.289244z m65.04448 120.060586c-29.483236 63.220622-55.926329 15.502222-55.926328 15.502223l-19.754098 12.768142s38.90176 53.192249 75.986489 12.764729c43.770311 40.42752 77.203911-13.068516 77.203911-13.068516l-17.934791-11.55072c0.001138-0.304924-31.305956 44.983182-59.575183-16.415858z m59.57632-74.773617L695.182222 524.895573l10.029511-45.288106-120.364373-23.103716-9.423076 45.289245z m237.784178-88.926436c-1.905778-84.362809-75.487004-100.540871-75.487004-100.540871s-57.408853-0.316302-131.944676-0.95232l54.237867-52.332089s8.562916-10.784996-6.026809-22.834062c-14.592-12.051342-15.543182-6.660551-20.615396-3.487289-4.441884 3.169849-69.462471 66.920676-80.878933 78.340551-29.494613 0-60.2624-0.319716-90.075591-0.319716h10.466418s-77.705671-76.754489-82.781298-80.241777c-5.075627-3.488427-5.709369-8.56064-20.616533 3.487289-14.589724 12.05248-6.026809 22.8352-6.026809 22.8352l55.504213 53.919288c-60.261262 0-112.280462 0.319716-136.383147 1.268623-78.025387 22.521173-71.99744 100.859449-71.99744 100.859449s0.950044 168.100978 0 253.103217c8.562916 85.00224 73.899804 98.636231 73.899805 98.636231s26.007324 0.63488 45.357511 0.63488c1.900089 5.391929 3.486151 32.034133 33.302756 32.034134 29.495751 0 33.30048-32.034133 33.30048-32.034134s217.263218-0.950044 235.340231-0.950044c0.953458 9.196658 5.394204 33.619058 35.207395 33.303893 29.494613-0.636018 31.714418-35.20512 31.714418-35.20512s10.151253-0.95232 40.280747 0c70.413653-13.005938 74.534684-95.468658 74.534684-95.468657s-1.265209-169.689316-0.312889-254.056676zM752.628622 681.8304c0 13.319964-10.467556 24.102684-23.471218 24.102684H300.980907c-13.003662 0-23.47008-10.78272-23.47008-24.102684V397.961671c0-13.32224 10.467556-24.106098 23.47008-24.106098h428.176497c13.003662 0 23.471218 10.783858 23.471218 24.106098v283.868729z"/></svg>
+                            </a>
+                            <a class="about-link" href="https://x.com/harcicyang" target="_blank" rel="me noopener noreferrer" aria-label="X" title="X">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg>
+                            </a>
+                        </nav>
+                    </div>
+                </div>
+            </section>
+
+            <section class="hub-panel is-current" aria-labelledby="panel-title-1">
+                <div class="panel-inner">
+                    <header class="panel-head">
+                        <span class="panel-number">01</span>
+                        <h2 class="panel-title" id="panel-title-1">工具</h2>
+                        <span class="panel-count">3 个模块</span>
+                    </header>
+                    <div class="panel-body">
+                        <div class="module-track">
+                            <a class="module-card is-active" href="/search/">
+                                <span class="module-index">01</span>
+                                <span class="module-icon ic-host"><hc-icon name="search"></hc-icon></span>
+                                <span class="module-copy">
+                                    <span class="module-title">搜索主页</span>
+                                    <span class="module-desc">聚合搜索引擎入口 & 收藏夹</span>
+                                </span>
+                                <span class="module-go" aria-hidden="true"><hc-icon name="arrow"></hc-icon></span>
+                            </a>
+                            <a class="module-card" href="/sickof.html">
+                                <span class="module-index">02</span>
+                                <span class="module-icon ic-host"><hc-icon name="bolt"></hc-icon></span>
+                                <span class="module-copy">
+                                    <span class="module-title">发电工具箱</span>
+                                    <span class="module-desc">一键生成发电文案</span>
+                                </span>
+                                <span class="module-go" aria-hidden="true"><hc-icon name="arrow"></hc-icon></span>
+                            </a>
+                            <a class="module-card" href="/musics/">
+                                <span class="module-index">03</span>
+                                <span class="module-icon ic-host"><hc-icon name="music"></hc-icon></span>
+                                <span class="module-copy">
+                                    <span class="module-title">音乐播放器</span>
+                                    <span class="module-desc">在线音乐播放 & 歌词同步</span>
+                                </span>
+                                <span class="module-go" aria-hidden="true"><hc-icon name="arrow"></hc-icon></span>
+                            </a>
+                        </div>
+                        <div class="module-meter" aria-label="模块切换">
+                            <button class="module-dot is-active" type="button" aria-label="搜索主页"></button>
+                            <button class="module-dot" type="button" aria-label="发电工具箱"></button>
+                            <button class="module-dot" type="button" aria-label="音乐播放器"></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="hub-panel" aria-labelledby="panel-title-2">
+                <div class="panel-inner">
+                    <header class="panel-head">
+                        <span class="panel-number">02</span>
+                        <h2 class="panel-title" id="panel-title-2">内容</h2>
+                        <span class="panel-count">2 个模块</span>
+                    </header>
+                    <div class="panel-body">
+                        <div class="module-track">
+                            <a class="module-card is-active" href="/blog/">
+                                <span class="module-index">01</span>
+                                <span class="module-icon ic-host"><hc-icon name="write"></hc-icon></span>
+                                <span class="module-copy">
+                                    <span class="module-title">博客</span>
+                                    <span class="module-desc">文章 & 随笔</span>
+                                </span>
+                                <span class="module-go" aria-hidden="true"><hc-icon name="arrow"></hc-icon></span>
+                            </a>
+                            <a class="module-card" href="/imgs/">
+                                <span class="module-index">02</span>
+                                <span class="module-icon ic-host"><hc-icon name="image"></hc-icon></span>
+                                <span class="module-copy">
+                                    <span class="module-title">图片集</span>
+                                    <span class="module-desc">全部手绘</span>
+                                </span>
+                                <span class="module-go" aria-hidden="true"><hc-icon name="arrow"></hc-icon></span>
+                            </a>
+                        </div>
+                        <div class="module-meter" aria-label="模块切换">
+                            <button class="module-dot is-active" type="button" aria-label="博客"></button>
+                            <button class="module-dot" type="button" aria-label="图片集"></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="hub-panel" aria-labelledby="panel-title-3">
+                <div class="panel-inner">
+                    <header class="panel-head">
+                        <span class="panel-number">03</span>
+                        <h2 class="panel-title" id="panel-title-3">项目</h2>
+                        <span class="panel-count">4 个模块</span>
+                    </header>
+                    <div class="panel-body">
+                        <div class="module-track">
+                            <a class="module-card is-active" href="/hyper-bot/">
+                                <span class="module-index">01</span>
+                                <span class="module-icon ic-host"><hc-icon name="bot"></hc-icon></span>
+                                <span class="module-copy">
+                                    <span class="module-title">Hyper Bot</span>
+                                    <span class="module-desc">QQ 机器人框架文档</span>
+                                </span>
+                                <span class="module-go" aria-hidden="true"><hc-icon name="arrow"></hc-icon></span>
+                            </a>
+                            <div class="module-card module-group" data-module-type="expandable" data-group-label="Neony 文档">
+                                <div class="module-group-head">
+                                    <a class="module-group-main" href="/neony/">
+                                        <span class="module-index">02</span>
+                                        <span class="module-icon ic-host"><hc-icon name="book"></hc-icon></span>
+                                        <span class="module-copy">
+                                            <span class="module-title">Neony 文档</span>
+                                            <span class="module-desc">Python 桌面 UI 框架文档 · 4 个快捷入口</span>
+                                        </span>
+                                        <span class="module-go" aria-hidden="true"><hc-icon name="arrow"></hc-icon></span>
+                                    </a>
+                                    <button class="module-group-toggle" type="button" aria-label="展开 Neony 文档入口" aria-expanded="false" aria-controls="neonyQuickLinks">
+                                        <span class="module-group-count" aria-hidden="true">4</span>
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                                    </button>
+                                </div>
+                                <div class="module-group-panel" id="neonyQuickLinks" aria-hidden="true" inert>
+                                    <div class="module-group-panel-inner">
+                                        <a class="module-group-entry" style="--entry-index: 0" href="/neony/getting-started.html">
+                                            <span class="module-group-entry-label">快速开始</span>
+                                            <span class="module-group-entry-desc">安装与第一个窗口</span>
+                                            <hc-icon name="arrow"></hc-icon>
+                                        </a>
+                                        <a class="module-group-entry" style="--entry-index: 1" href="/neony/guides/installation-platforms.html">
+                                            <span class="module-group-entry-label">安装指南</span>
+                                            <span class="module-group-entry-desc">按平台配置环境</span>
+                                            <hc-icon name="arrow"></hc-icon>
+                                        </a>
+                                        <a class="module-group-entry" style="--entry-index: 2" href="/neony/api/">
+                                            <span class="module-group-entry-label">API 参考</span>
+                                            <span class="module-group-entry-desc">按模块浏览接口</span>
+                                            <hc-icon name="arrow"></hc-icon>
+                                        </a>
+                                        <a class="module-group-entry" style="--entry-index: 3" href="/neony/zh/">
+                                            <span class="module-group-entry-label">中文文档</span>
+                                            <span class="module-group-entry-desc">简体中文版本</span>
+                                            <hc-icon name="arrow"></hc-icon>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="module-card module-group" data-module-type="expandable" data-group-label="EulerOneBot">
+                                <div class="module-group-head">
+                                    <div class="module-group-main">
+                                        <span class="module-index">03</span>
+                                        <span class="module-icon ic-host"><hc-icon name="euler"></hc-icon></span>
+                                        <span class="module-copy">
+                                            <span class="module-title">EulerOneBot</span>
+                                            <span class="module-desc">OneBot 项目 · 2 个快捷入口</span>
+                                        </span>
+                                    </div>
+                                    <button class="module-group-toggle" type="button" aria-label="展开 EulerOneBot 入口" aria-expanded="false" aria-controls="eulerOneBotLinks">
+                                        <span class="module-group-count" aria-hidden="true">2</span>
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                                    </button>
+                                </div>
+                                <div class="module-group-panel" id="eulerOneBotLinks" aria-hidden="true" inert>
+                                    <div class="module-group-panel-inner">
+                                        <a class="module-group-entry" style="--entry-index: 0" href="https://github.com/HarcicYang/EulerOneBot" target="_blank" rel="noopener noreferrer">
+                                            <span class="module-group-entry-label">GitHub 主页</span>
+                                            <span class="module-group-entry-desc">项目源码</span>
+                                            <hc-icon name="arrow"></hc-icon>
+                                        </a>
+                                        <a class="module-group-entry" style="--entry-index: 1" href="https://api.harcic.me/api/sign/manage" target="_blank" rel="noopener noreferrer">
+                                            <span class="module-group-entry-label">签名管理器</span>
+                                            <span class="module-group-entry-desc">管理签名配置</span>
+                                            <hc-icon name="arrow"></hc-icon>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <a class="module-card" href="/chat/">
+                                <span class="module-index">04</span>
+                                <span class="module-icon ic-host"><hc-icon name="chat"></hc-icon></span>
+                                <span class="module-copy">
+                                    <span class="module-title">Charindexe</span>
+                                    <span class="module-desc">在线聊天</span>
+                                </span>
+                                <span class="module-go" aria-hidden="true"><hc-icon name="arrow"></hc-icon></span>
+                            </a>
+                        </div>
+                        <div class="module-meter" aria-label="模块切换">
+                            <button class="module-dot is-active" type="button" aria-label="Hyper Bot"></button>
+                            <button class="module-dot" type="button" aria-label="Neony 文档"></button>
+                            <button class="module-dot" type="button" aria-label="EulerOneBot"></button>
+                            <button class="module-dot" type="button" aria-label="Charindexe"></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="hub-panel" aria-labelledby="panel-title-4">
+                <div class="panel-inner">
+                    <header class="panel-head">
+                        <span class="panel-number">04</span>
+                        <h2 class="panel-title" id="panel-title-4">整活</h2>
+                        <span class="panel-count">5 个模块</span>
+                    </header>
+                    <div class="panel-body">
+                        <div class="module-track">
+                            <a class="module-card is-active" href="/music.html">
+                                <span class="module-index">01</span>
+                                <span class="module-icon ic-host"><hc-icon name="vinyl"></hc-icon></span>
+                                <span class="module-copy">
+                                    <span class="module-title">经典老歌</span>
+                                    <span class="module-desc">经典老歌送给你</span>
+                                </span>
+                                <span class="module-go" aria-hidden="true"><hc-icon name="arrow"></hc-icon></span>
+                            </a>
+                            <a class="module-card" href="/jntm.html">
+                                <span class="module-index">02</span>
+                                <span class="module-icon ic-host"><hc-icon name="phone"></hc-icon></span>
+                                <span class="module-copy">
+                                    <span class="module-title">蔡徐坤来电</span>
+                                    <span class="module-desc">蔡徐坤邀请你语音通话</span>
+                                </span>
+                                <span class="module-go" aria-hidden="true"><hc-icon name="arrow"></hc-icon></span>
+                            </a>
+                            <a class="module-card" href="/jvav/">
+                                <span class="module-index">03</span>
+                                <span class="module-icon ic-host"><hc-icon name="coffee"></hc-icon></span>
+                                <span class="module-copy">
+                                    <span class="module-title">Jvav</span>
+                                    <span class="module-desc">一个有趣的项目</span>
+                                </span>
+                                <span class="module-go" aria-hidden="true"><hc-icon name="arrow"></hc-icon></span>
+                            </a>
+                            <a class="module-card" href="/xss.html">
+                                <span class="module-index">04</span>
+                                <span class="module-icon ic-host"><hc-icon name="sparkle"></hc-icon></span>
+                                <span class="module-copy">
+                                    <span class="module-title">论小溯溯</span>
+                                    <span class="module-desc">论小溯溯为什么很棒</span>
+                                </span>
+                                <span class="module-go" aria-hidden="true"><hc-icon name="arrow"></hc-icon></span>
+                            </a>
+                            <a class="module-card" href="/schools/">
+                                <span class="module-index">05</span>
+                                <span class="module-icon ic-host"><hc-icon name="cap"></hc-icon></span>
+                                <span class="module-copy">
+                                    <span class="module-title">杨永信报名</span>
+                                    <span class="module-desc">看看你能上哪个高中</span>
+                                </span>
+                                <span class="module-go" aria-hidden="true"><hc-icon name="arrow"></hc-icon></span>
+                            </a>
+                        </div>
+                        <div class="module-meter" aria-label="模块切换">
+                            <button class="module-dot is-active" type="button" aria-label="经典老歌"></button>
+                            <button class="module-dot" type="button" aria-label="蔡徐坤来电"></button>
+                            <button class="module-dot" type="button" aria-label="Jvav"></button>
+                            <button class="module-dot" type="button" aria-label="论小溯溯"></button>
+                            <button class="module-dot" type="button" aria-label="杨永信报名"></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="hub-panel hub-panel-secret" id="secretPanel" aria-labelledby="panel-title-5" hidden>
+                <div class="panel-inner">
+                    <header class="panel-head">
+                        <span class="panel-number">05</span>
+                        <h2 class="panel-title" id="panel-title-5">房间</h2>
+                        <span class="panel-count">1 个出口</span>
+                    </header>
+                    <div class="panel-body">
+                        <div class="module-track secret-track">
+                            <a class="module-card secret-room-card" href="/morrow/" aria-label="进入 Morrow 的房间，房间状态：有人">
+                                <span class="module-index">05</span>
+                                <span class="module-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 48 48">
+                                        <circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.46"/>
+                                        <circle cx="24" cy="24" r="11" fill="currentColor" opacity="0.1"/>
+                                        <circle cx="24" cy="24" r="6.5" fill="currentColor" opacity="0.34"/>
+                                        <path d="M24 3v5M24 40v5M3 24h5M40 24h5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.24"/>
+                                    </svg>
+                                </span>
+                                <span class="module-copy">
+                                    <span class="secret-kicker">Morrow / Edition 01</span>
+                                    <span class="module-title">Morrow</span>
+                                    <span class="module-desc">房间状态：有人</span>
+                                </span>
+                                <span class="module-go" aria-hidden="true"><hc-icon name="arrow"></hc-icon></span>
+                            </a>
+                            <p class="secret-note">这盏灯已经学会了这个房间。</p>
+                        </div>
+                        <div class="module-meter" aria-hidden="true">
+                            <span class="module-dot is-active secret-static-dot"></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <Fragment slot="scripts-before">
+        <script src="../scripts/home.js"></script>
+    </Fragment>
+    <Fragment slot="scripts">
+        <script src="../scripts/rcitrat/home-preview.js"></script>
+    </Fragment>
+</BaseLayout>

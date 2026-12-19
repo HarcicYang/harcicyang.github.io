@@ -121,9 +121,9 @@ const versionDropdownZh = {
 }
 
 export default defineConfig({
-  // 产物部署在 /neony/ 子路径（仓库根 neony/ 目录）
+  // 产物部署在 /neony/ 子路径（构建到 public/neony/，Astro 原样拷贝到 dist/neony/）
   base: '/neony/',
-  outDir: '../neony',
+  outDir: '../public/neony',
   head: [
     // 与主站一致的 favicon（站根绝对路径，VitePress 不会改写 head 中的 URL）
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/resource/favicon.svg' }],

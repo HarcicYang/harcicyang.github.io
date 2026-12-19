@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import BackButton from "../components/BackButton.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
+import pageCssUrl from "../styles/pages/sickof.css?url";
+---
+
+<BaseLayout title="就在这理发店！">
+    <Fragment slot="head-before-tokens">
+        <link rel="stylesheet" href={pageCssUrl}>
+    </Fragment>
+
+    <BackButton href="/" label="首页" title="返回首页" />
+    <ThemeToggle />
+
+    <div class="page-scroll">
+        <div class="sickof-container">
+            <div class="sickof-header">
+                <h1>发电工具箱</h1>
+                <p>对着谁发电？</p>
+                <div class="sickof-form">
+                    <input class="sickof-input" type="text" id="inbox" placeholder="输入名字..." autocomplete="off">
+                    <button class="sickof-btn btn-generate" id="114514">就决定是你了！</button>
+                    <button class="sickof-btn btn-copy" id="1919180">复制结果</button>
+                </div>
+            </div>
+            <p class="result-label">结果：</p>
+            <div class="result-card" id="result"></div>
+        </div>
+    </div>
+
+    <Fragment slot="scripts">
+        <script src="../scripts/sickof.js"></script>
+    </Fragment>
+</BaseLayout>

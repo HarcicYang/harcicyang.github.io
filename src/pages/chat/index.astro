@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+    title="Charindexe - AI Character Roleplay"
+    lang="en"
+    dataTheme="dark"
+    viewport="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    themeColorMode="chat"
+    faviconHref="/chat/favicon.svg"
+    includeThemeCss={false}
+>
+    <Fragment slot="head-before-tokens">
+        <script is:inline type="module" crossorigin src="/chat/assets/index-IcO3Nw8T.js"></script>
+        <link rel="modulepreload" crossorigin href="/chat/assets/i18n-D8jPTaP9.js">
+        <link rel="stylesheet" crossorigin href="/chat/assets/index-DHO5Bi4q.css">
+    </Fragment>
+
+    <div id="app"></div>
+</BaseLayout>

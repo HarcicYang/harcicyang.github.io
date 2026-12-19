@@ -1,0 +1,18 @@
+---
+interface Props {
+    legacyIcons?: boolean;
+    type?: "button";
+}
+
+const { legacyIcons = true, type } = Astro.props;
+---
+
+<button class="theme-toggle ic-host" id="themeToggle" type={type} aria-label="切换主题">
+    {legacyIcons && (
+        <>
+            <svg class="icon-sun" width="0" height="0" aria-hidden="true"></svg>
+            <svg class="icon-moon" width="0" height="0" style="display:none" aria-hidden="true"></svg>
+        </>
+    )}
+    <hc-icon name="theme"></hc-icon>
+</button>

@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import pageCssUrl from "../../styles/pages/admin.css?url";
+---
+
+<BaseLayout
+    title="Content Manager — Harcic's Blog"
+    themeColorMode="none"
+    includeSpeculationRules={false}
+>
+    <Fragment slot="head-before-tokens">
+        <script is:inline>
+            if (!window.isSecureContext) {
+                location.replace("https://" + location.host + location.pathname + location.search);
+            }
+        </script>
+        <link rel="stylesheet" href={pageCssUrl}>
+    </Fragment>
+
+    <script is:inline slot="scripts-before" src="https://unpkg.com/decap-cms@^3/dist/decap-cms.js"></script>
+</BaseLayout>

@@ -1,0 +1,11 @@
+body { flex-direction: column; justify-content: center; }
+.school-container { width: 100%; max-width: 500px; padding: 2rem; background: var(--box-color); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); text-align: center; }
+.school-container img { max-width: 160px; height: auto; border-radius: var(--radius-sm); margin-bottom: 1rem; }
+.school-container h1 { color: var(--text-color); font-size: var(--title-size, 1.5rem); font-weight: 700; text-align: left; margin-bottom: 0.5rem; }
+.school-container .sub { color: var(--text-secondary); font-size: var(--body-size, 0.9rem); text-align: left; margin-bottom: 1rem; }
+.school-input { width: 100%; max-width: 260px; padding: 0.7rem 1rem; font-size: 1rem; text-align: center; border: 0; border-radius: var(--radius-pill); background: var(--bg-input); color: var(--text-color); outline: none; transition: box-shadow var(--transition-normal); margin-bottom: 1rem; box-shadow: var(--shadow-card); }
+.school-input:focus { box-shadow: 0 0 12px 8px var(--ac-btn-shadow-color); }
+.school-input::placeholder { color: var(--text-muted); }
+.school-btn { display: inline-block; padding: 0.65rem 2.5rem; border: 0; border-radius: var(--radius-pill); font-size: 1rem; font-weight: 500; cursor: pointer; background: var(--ac-btn-color); color: var(--btn-text-color); box-shadow: var(--shadow-btn); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); will-change: transform; transition: transform var(--transition-normal), box-shadow var(--transition-normal); }
+.school-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-btn-hover); }
+@media (max-width: 480px) { .school-container { padding: 1.5rem 1rem; } .school-container img { max-width: 130px; } }

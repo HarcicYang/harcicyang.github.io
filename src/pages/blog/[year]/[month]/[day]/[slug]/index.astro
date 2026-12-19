@@ -1,0 +1,86 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../../../../../../layouts/BaseLayout.astro";
+import BackButton from "../../../../../../components/BackButton.astro";
+import ThemeToggle from "../../../../../../components/ThemeToggle.astro";
+import Comments from "../../../../../../components/Comments.astro";
+import syntaxCssUrl from "../../../../../../styles/syntax.css?url";
+import giscusCssUrl from "../../../../../../styles/giscus-comments.css?url";
+import { getAllPosts, type BlogPostItem } from "../../../../../../lib/posts";
+
+export async function getStaticPaths() {
+    const posts = await getAllPosts();
+    return posts.map((post) => ({
+        params: {
+            year: post.year,
+            month: post.month,
+            day: post.day,
+            slug: post.slug
+        },
+        props: { post }
+    }));
+}
+
+interface Props {
+    post: BlogPostItem;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post.entry);
+import pageCssUrl from "../../../../../../styles/pages/post.css?url";
+---
+
+<BaseLayout title={`${post.title} — Harcic's Blog`}>
+    <Fragment slot="head-before-tokens">
+        <link rel="stylesheet" href={syntaxCssUrl}>
+        <link rel="stylesheet" href={giscusCssUrl}>
+        <link rel="stylesheet" href={pageCssUrl}>
+    </Fragment>
+
+    <div class="reading-background-shade" aria-hidden="true"></div>
+
+    <div class="post-top-actions">
+        <BackButton href="/blog/" label="博客首页" />
+
+        <button class="toc-toggle" id="tocToggle" type="button" aria-controls="post-toc" aria-expanded="false" hidden>
+            <span>目录</span>
+            <svg class="toc-toggle-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.29 6.71a.996.996 0 000 1.41L13.17 12l-3.88 3.88a.996.996 0 101.41 1.41l4.59-4.58a1 1 0 000-1.42L10.7 6.7a.996.996 0 00-1.41.01z"/></svg>
+        </button>
+    </div>
+
+    <ThemeToggle />
+
+    <div class="page-scroll">
+        <div class="post-reading">
+            <aside class="post-toc" id="post-toc" aria-label="目录"></aside>
+            <div class="post-container">
+                <header class="post-header">
+                    <h1 class="post-title">{post.title}</h1>
+                    <div class="post-meta">
+                        <span>{post.dateDisplay}</span>
+                        {post.tags.length > 0 && (
+                            <span class="post-tags">
+                                {post.tags.map((tag) => (
+                                    <span class="post-tag">{tag}</span>
+                                ))}
+                            </span>
+                        )}
+                    </div>
+                </header>
+
+                <article class="post-body fade-in">
+                    <Content />
+                </article>
+
+                <section class="comments-section fade-in">
+                    <Comments />
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <Fragment slot="scripts">
+        <script src="../../../../../../scripts/blog-renderer.js"></script>
+        <script src="../../../../../../scripts/giscus-comments.js"></script>
+    </Fragment>
+</BaseLayout>

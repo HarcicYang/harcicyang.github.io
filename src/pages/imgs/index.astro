@@ -1,0 +1,84 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import BackButton from "../../components/BackButton.astro";
+import ThemeToggle from "../../components/ThemeToggle.astro";
+import pageCssUrl from "../../styles/pages/imgs.css?url";
+---
+
+<BaseLayout title="图片集">
+    <Fragment slot="head-before-tokens">
+        <link rel="stylesheet" href={pageCssUrl}>
+    </Fragment>
+
+    <BackButton href="/" label="首页" title="返回首页" />
+    <ThemeToggle />
+
+    <div class="page-scroll">
+        <div class="gallery-container">
+            <div class="gallery-header"><h1>图片集</h1></div>
+            <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+    </div>
+
+    <div class="viewer-overlay" id="viewerOverlay">
+        <button class="viewer-nav prev ic-host" id="viewerPrev" aria-label="上一张"><hc-icon name="prev"></hc-icon></button>
+        <img class="viewer-image" id="viewerImage" src="" alt="">
+        <button class="viewer-nav next ic-host" id="viewerNext" aria-label="下一张"><hc-icon name="next"></hc-icon></button>
+        <button class="viewer-close ic-host" id="viewerClose" aria-label="关闭"><hc-icon name="close"></hc-icon></button>
+        <div class="viewer-caption" id="viewerCaption"></div>
+    </div>
+
+    <script is:inline slot="scripts-before">
+        var images = [
+            { src: "IMG_7253.jpeg", name: "爱莉希雅" },
+            { src: "IMG_7258.jpeg", name: "三月七" }
+        ];
+
+        var grid = document.getElementById("galleryGrid");
+        images.forEach(function(img, i) {
+            var item = document.createElement("a");
+            item.className = "gallery-item";
+            item.href = "#";
+            item.setAttribute("data-index", i);
+            item.innerHTML = '<img src="' + img.src + '" alt="' + img.name + '" loading="lazy">';
+            item.addEventListener("click", function(e) { e.preventDefault(); openViewer(i); });
+            grid.appendChild(item);
+        });
+
+        var overlay = document.getElementById("viewerOverlay"),
+            viewerImg = document.getElementById("viewerImage"),
+            viewerCaption = document.getElementById("viewerCaption"),
+            currentIndex = 0;
+
+        function openViewer(index) {
+            currentIndex = index;
+            viewerImg.src = images[index].src;
+            viewerCaption.textContent = images[index].name;
+            overlay.classList.add("open");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeViewer() {
+            overlay.classList.remove("open");
+            document.body.style.overflow = "";
+        }
+
+        function navViewer(dir) {
+            currentIndex = (currentIndex + dir + images.length) % images.length;
+            viewerImg.src = images[currentIndex].src;
+            viewerCaption.textContent = images[currentIndex].name;
+        }
+
+        document.getElementById("viewerClose").addEventListener("click", closeViewer);
+        overlay.addEventListener("click", function(e) { if (e.target === overlay) closeViewer(); });
+        document.getElementById("viewerPrev").addEventListener("click", function(e) { e.stopPropagation(); navViewer(-1); });
+        document.getElementById("viewerNext").addEventListener("click", function(e) { e.stopPropagation(); navViewer(1); });
+
+        document.addEventListener("keydown", function(e) {
+            if (!overlay.classList.contains("open")) return;
+            if (e.key === "Escape") closeViewer();
+            if (e.key === "ArrowLeft") navViewer(-1);
+            if (e.key === "ArrowRight") navViewer(1);
+        });
+    </script>
+</BaseLayout>

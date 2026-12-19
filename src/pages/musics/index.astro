@@ -1,0 +1,117 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import BackButton from "../../components/BackButton.astro";
+import ThemeToggle from "../../components/ThemeToggle.astro";
+import musicCssUrl from "../../styles/rcitrat/music.css?url";
+---
+
+<BaseLayout
+    title="Harcic 的歌单"
+    lang="zh-CN"
+    viewport="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    themeColorMode="single"
+    includeSpeculationRules={false}
+    includeSiteScript={false}
+>
+    <Fragment slot="head">
+        <link rel="stylesheet" href={musicCssUrl}>
+    </Fragment>
+
+    <BackButton href="/" label="首页" title="返回首页" />
+    <ThemeToggle legacyIcons={false} type="button" />
+
+    <main class="player-shell" id="playerShell">
+        <section class="library" id="library" aria-label="播放列表">
+            <div class="library-topline">
+                <span id="libraryCount">00 首</span>
+            </div>
+
+            <ol class="playlist" id="playlist" aria-label="歌曲列表"></ol>
+
+            <div class="library-footer" aria-hidden="true">
+                <span>向上滑动，打开播放器</span>
+                <hc-icon name="arrow"></hc-icon>
+            </div>
+        </section>
+
+        <section class="stage" id="stage" aria-labelledby="title">
+            <header class="stage-header">
+                <button class="mobile-library-button" id="mobileLibraryButton" type="button">
+                    <hc-icon name="back"></hc-icon>
+                    <span>歌单</span>
+                </button>
+            </header>
+
+            <div class="stage-body">
+                <div class="art-column">
+                    <div class="artwork" id="artwork" data-has-art="false">
+                        <div class="record" aria-hidden="true"></div>
+                        <div class="artwork-face">
+                            <div class="artwork-fallback" aria-hidden="true">
+                                <span class="fallback-sun"></span>
+                                <span class="fallback-lines"></span>
+                                <span class="fallback-copy">
+                                    <small>LOCAL ARCHIVE</small>
+                                    Sound<br>in motion
+                                </span>
+                            </div>
+                            <img id="coverArt" alt="">
+                        </div>
+                        <span class="artwork-caption" id="artworkNumber">NO. 00</span>
+                    </div>
+                </div>
+
+                <div class="track-column">
+                    <header class="track-info" aria-live="polite">
+                        <p class="track-kicker" id="trackKicker">SELECT A RECORD</p>
+                        <h2 id="title">先选一首歌</h2>
+                        <p class="track-artist" id="artist">从歌单里挑一首，播放器会接手。</p>
+                        <p class="track-album" id="album">专辑信息会显示在这里</p>
+                    </header>
+
+                    <section class="lyrics-panel" aria-labelledby="lyricsTitle">
+                        <header>
+                            <h3 id="lyricsTitle">歌词</h3>
+                        </header>
+                        <div class="lyrics-content" id="lyrics" tabindex="0">
+                            <p class="lyrics-placeholder">选一首歌，歌词会在这里出现。</p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <footer class="transport">
+                <div class="status-message" id="message" role="status" aria-live="polite" hidden>
+                    <span class="message-spinner" aria-hidden="true"></span>
+                    <span id="messageText"></span>
+                </div>
+
+                <div class="seek-row">
+                    <time id="currentTime">0:00</time>
+                    <input id="progress" type="range" min="0" max="100" step="0.1" value="0" aria-label="播放进度" disabled>
+                    <time id="duration">0:00</time>
+                </div>
+
+                <div class="transport-controls">
+                    <button class="transport-button" id="previousBtn" type="button" aria-label="上一首" disabled>
+                        <hc-icon name="prev"></hc-icon>
+                    </button>
+                    <button class="transport-button primary-play" id="playPauseBtn" type="button" aria-label="播放" disabled>
+                        <hc-icon class="icon-play" name="play"></hc-icon>
+                        <hc-icon class="icon-pause" name="pause"></hc-icon>
+                    </button>
+                    <button class="transport-button" id="nextBtn" type="button" aria-label="下一首" disabled>
+                        <hc-icon name="next"></hc-icon>
+                    </button>
+                </div>
+            </footer>
+        </section>
+    </main>
+
+    <Fragment slot="scripts-before">
+        <script is:inline src="/jsmediatags.js"></script>
+    </Fragment>
+    <Fragment slot="scripts">
+        <script src="../../scripts/music-player.js"></script>
+    </Fragment>
+</BaseLayout>

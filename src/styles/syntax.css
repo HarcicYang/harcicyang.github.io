@@ -1,0 +1,134 @@
+/* Catppuccin Mocha / Latte syntax colors. Palette variables live on .post-body. */
+.post-body {
+    --astro-code-color-text: var(--ctp-text);
+    --astro-code-color-background: var(--ctp-base);
+    --astro-code-token-constant: var(--ctp-peach);
+    --astro-code-token-string: var(--ctp-green);
+    --astro-code-token-comment: var(--ctp-overlay);
+    --astro-code-token-keyword: var(--ctp-mauve);
+    --astro-code-token-parameter: var(--ctp-red);
+    --astro-code-token-function: var(--ctp-blue);
+    --astro-code-token-string-expression: var(--ctp-green);
+    --astro-code-token-punctuation: var(--ctp-subtext);
+    --astro-code-token-link: var(--ctp-teal);
+}
+
+.highlight {
+    margin: 0;
+    color: var(--ctp-text);
+}
+.highlight pre {
+    margin: 0;
+}
+.highlight .hll {
+    background-color: color-mix(in srgb, var(--ctp-yellow) 14%, transparent);
+}
+
+.highlight .c,
+.highlight .cm,
+.highlight .cp,
+.highlight .c1,
+.highlight .cs,
+.highlight .gu {
+    color: var(--ctp-overlay);
+}
+.highlight .err {
+    color: var(--ctp-red);
+    background-color: color-mix(in srgb, var(--ctp-red) 14%, transparent);
+}
+.highlight .k,
+.highlight .kc,
+.highlight .kd,
+.highlight .kn,
+.highlight .kp,
+.highlight .kr,
+.highlight .kt {
+    color: var(--ctp-mauve);
+}
+.highlight .o,
+.highlight .ow {
+    color: var(--ctp-sky);
+}
+.highlight .p {
+    color: var(--ctp-subtext);
+}
+
+.highlight .n,
+.highlight .ni,
+.highlight .nl,
+.highlight .nx,
+.highlight .py,
+.highlight .w,
+.highlight .gh {
+    color: var(--ctp-text);
+}
+.highlight .na,
+.highlight .nv,
+.highlight .vc,
+.highlight .vg,
+.highlight .vi {
+    color: var(--ctp-red);
+}
+.highlight .nb,
+.highlight .bp,
+.highlight .nf {
+    color: var(--ctp-blue);
+}
+.highlight .nc,
+.highlight .ne,
+.highlight .nn {
+    color: var(--ctp-yellow);
+}
+.highlight .nd {
+    color: var(--ctp-pink);
+}
+.highlight .no,
+.highlight .l,
+.highlight .ld {
+    color: var(--ctp-peach);
+}
+.highlight .nt {
+    color: var(--ctp-mauve);
+}
+
+.highlight .m,
+.highlight .mf,
+.highlight .mh,
+.highlight .mi,
+.highlight .mo,
+.highlight .il {
+    color: var(--ctp-peach);
+}
+.highlight .s,
+.highlight .sb,
+.highlight .sc,
+.highlight .sd,
+.highlight .s2,
+.highlight .sh,
+.highlight .si,
+.highlight .sx,
+.highlight .s1,
+.highlight .ss {
+    color: var(--ctp-green);
+}
+.highlight .sr {
+    color: var(--ctp-teal);
+}
+.highlight .se {
+    color: var(--ctp-peach);
+}
+
+.highlight .ge {
+    font-style: italic;
+}
+.highlight .gs {
+    font-weight: 700;
+}
+.highlight .gd {
+    color: var(--ctp-red);
+    background-color: color-mix(in srgb, var(--ctp-red) 12%, transparent);
+}
+.highlight .gi {
+    color: var(--ctp-green);
+    background-color: color-mix(in srgb, var(--ctp-green) 12%, transparent);
+}

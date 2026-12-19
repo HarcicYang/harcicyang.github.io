@@ -1,2 +1,6 @@
 _blog_build/
+.astro/
+dist/
+node_modules/
 neony-src/node_modules/
+__pycache__/

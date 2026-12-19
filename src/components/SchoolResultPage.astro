@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import BackButton from "./BackButton.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+
+interface Props {
+    title: string;
+    imageSrc: string;
+}
+
+const { title, imageSrc } = Astro.props;
+import pageCssUrl from "../styles/pages/school-result.css?url";
+---
+
+<BaseLayout title={title}>
+    <Fragment slot="head-before-tokens">
+        <link rel="stylesheet" href={pageCssUrl}>
+    </Fragment>
+
+    <BackButton href="/schools/pc.html" label="返回" title="返回" />
+    <ThemeToggle />
+
+    <div class="result-container">
+        <h1>{title}</h1>
+        <img src={imageSrc} alt={title}>
+    </div>
+</BaseLayout>

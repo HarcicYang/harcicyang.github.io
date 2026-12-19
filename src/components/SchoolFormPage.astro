@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import BackButton from "./BackButton.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+import pageCssUrl from "../styles/pages/school-form.css?url";
+---
+
+<BaseLayout title="让永信看看你能去哪">
+    <Fragment slot="head-before-tokens">
+        <link rel="stylesheet" href={pageCssUrl}>
+    </Fragment>
+
+    <BackButton href="/" label="首页" title="返回首页" />
+    <ThemeToggle />
+
+    <div class="school-container">
+        <img src="/schools/yang_yong_xing.jpeg" alt="杨永信">
+        <p class="sub">让永信看看</p>
+        <h1>你能上哪个高中</h1>
+        <input type="text" class="school-input" placeholder="输入你的中考成绩" id="box" onkeyup="this.value=this.value.replace(/[^\-?\d.]/g,'')">
+        <div id="button" class="school-btn">确定</div>
+    </div>
+
+    <Fragment slot="scripts-before">
+        <script src="../scripts/schools-handler.js"></script>
+    </Fragment>
+</BaseLayout>
