@@ -6,7 +6,7 @@ html.hc-initial-load::before {
     inset: 0;
     z-index: 9998;
     background: var(--hc-bg, #0a0a0a);
-    transition: opacity 400ms ease, visibility 400ms ease;
+    transition: opacity 420ms var(--hc-ease-out), visibility 420ms var(--hc-ease-out);
 }
 
 html.hc-initial-load::after {
@@ -22,7 +22,7 @@ html.hc-initial-load::after {
     border-top-color: var(--hc-accent);
     border-radius: 50%;
     animation: hc-initial-load-spin 700ms linear infinite;
-    transition: opacity 250ms ease, visibility 250ms ease;
+    transition: opacity 280ms var(--hc-ease-out), visibility 280ms var(--hc-ease-out);
 }
 
 html.hc-initial-load.hc-initial-load-done::before,
@@ -50,14 +50,39 @@ html.rcitrat-preview .back-btn {
 ::view-transition-group(root),
 ::view-transition-group(hc-theme-toggle),
 ::view-transition-group(hc-back) {
-    animation-duration: 240ms;
-    animation-timing-function: var(--hc-ease);
+    animation-duration: 280ms;
+    animation-timing-function: var(--hc-ease-out);
 }
 
 ::view-transition-old(root),
 ::view-transition-new(root) {
-    animation-duration: 200ms;
-    animation-timing-function: var(--hc-ease);
+    animation-duration: 240ms;
+    animation-timing-function: var(--hc-ease-out);
+}
+
+.reading-background-shade {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--hc-bg);
+}
+
+.reading-background-shade.is-exiting {
+    opacity: 0.5;
+    animation: readingBackgroundLighten 780ms var(--hc-ease-out) 60ms forwards;
+}
+
+@keyframes readingBackgroundLighten {
+    from { opacity: 0.5; }
+    to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reading-background-shade.is-exiting {
+        animation: none;
+        opacity: 0;
+    }
 }
 
 html.rcitrat-preview body,
@@ -90,6 +115,9 @@ html.rcitrat-preview body::before {
     background-size: cover;
     background-repeat: no-repeat;
     filter: none !important;
+    transition:
+        transform var(--hc-duration-slow) var(--hc-ease-out),
+        filter var(--hc-duration-slow) var(--hc-ease-out);
 }
 html.rcitrat-preview[data-playing] body::before,
 html.rcitrat-preview[data-playing][data-theme="light"] body::before {
@@ -305,7 +333,8 @@ html.rcitrat-preview .glass-btn {
         --hc-fill var(--hc-duration-normal) var(--hc-ease),
         background-color var(--hc-duration-normal) var(--hc-ease),
         color var(--hc-duration-fast) var(--hc-ease),
-        box-shadow var(--hc-duration-normal) var(--hc-ease);
+        box-shadow var(--hc-duration-normal) var(--hc-ease),
+        transform var(--hc-duration-normal) var(--hc-ease-out);
 }
 
 html.rcitrat-preview .panel-head {
@@ -510,7 +539,7 @@ html.rcitrat-preview :is(.post-card, .gallery-item, .play-card) {
         --hc-fill var(--hc-duration-normal) var(--hc-ease),
         background-color var(--hc-duration-normal) var(--hc-ease),
         box-shadow var(--hc-duration-normal) var(--hc-ease),
-        transform var(--hc-duration-normal) var(--hc-ease);
+        transform var(--hc-duration-normal) var(--hc-ease-out);
 }
 html.rcitrat-preview :is(.post-card, .gallery-item, .play-card):hover {
     --hc-fill: var(--hc-glass-2);

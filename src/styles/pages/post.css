@@ -41,7 +41,11 @@
     pointer-events: none;
     background: var(--hc-bg);
     opacity: 0;
-    animation: readingBackgroundDeepen 900ms var(--hc-ease) 300ms forwards;
+    animation: readingBackgroundDeepen 900ms var(--hc-ease-out) 260ms forwards;
+}
+html.hc-reading-continue .reading-background-shade {
+    animation: none;
+    opacity: 0.5;
 }
 /* 50% over the global 72% overlay reaches the reading page's 86% depth. */
 @keyframes readingBackgroundDeepen {
@@ -131,7 +135,7 @@
     color: var(--ac-btn-color);
     box-shadow: var(--shadow-card-hover);
 }
-.toc-toggle-icon { transition: transform var(--transition-fast); }
+.toc-toggle-icon { transition: transform 240ms var(--hc-ease-out); }
 .toc-toggle[aria-expanded="true"] .toc-toggle-icon { transform: rotate(180deg); }
 .post-toc {
     flex: 0 0 228px;
@@ -368,7 +372,7 @@ html[data-theme="light"] .post-body {
     font-size: 0.72em;
     margin-right: 0.55rem;
     color: var(--ac-btn-color);
-    transition: transform var(--transition-fast);
+    transition: transform 240ms var(--hc-ease-out);
 }
 .post-body details[open] > summary::before { transform: rotate(90deg); }
 .post-body details[open] > summary { margin-bottom: 0.7rem; }
@@ -489,7 +493,11 @@ html[data-theme="light"] .post-body {
         opacity: 0;
         visibility: hidden;
         transform: translateX(calc(-100% - 1.5rem));
-        transition: opacity var(--transition-normal), transform var(--transition-normal), visibility var(--transition-normal), box-shadow var(--transition-normal);
+        transition:
+            opacity var(--hc-duration-normal) var(--hc-ease-out),
+            transform var(--hc-duration-normal) var(--hc-ease-out),
+            visibility var(--hc-duration-normal) var(--hc-ease-out),
+            box-shadow var(--hc-duration-normal) var(--hc-ease-out);
     }
     .post-toc.is-open {
         opacity: 1;

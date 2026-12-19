@@ -5,6 +5,7 @@
     var STORAGE_KEY = "rcitrat.seed";
     var LAST_BG_KEY = "rcitrat.last-bg";
     var NAV_STATE_KEY = "rcitrat.nav";
+    var READING_EXIT_KEY = "rcitrat.reading-exit";
     var THEME_KEY = "theme";
     var LOADER_SEEN_KEY = "rcitrat.initial-loader-seen";
     var INTERNAL_BACK_WINDOW_MS = 3000;
@@ -422,18 +423,114 @@
         if (event.key === THEME_KEY || event.key === null) restore();
     });
 
+    function readAndClearReadingExit() {
+        var storage = safeSessionStorage();
+        if (!storage) return null;
+        var raw = null;
+        try {
+            raw = storage.getItem(READING_EXIT_KEY);
+            storage.removeItem(READING_EXIT_KEY);
+        } catch (error) {
+            return null;
+        }
+        if (!raw) return null;
+        try {
+            var value = JSON.parse(raw);
+            if (!value || typeof value.href !== "string" || typeof value.ts !== "number" || !isFinite(value.ts)) {
+                return null;
+            }
+            return value;
+        } catch (error) {
+            return null;
+        }
+    }
+
+    function mountReadingExitShade() {
+        var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduced) return;
+
+        var attach = function () {
+            if (!document.body) return false;
+            var existing = document.body.querySelectorAll(".reading-background-shade.is-exiting");
+            for (var i = 0; i < existing.length; i += 1) existing[i].remove();
+
+            var shade = document.createElement("div");
+            shade.className = "reading-background-shade is-exiting";
+            shade.setAttribute("aria-hidden", "true");
+            document.body.insertBefore(shade, document.body.firstChild);
+
+            var cleaned = false;
+            var cleanup = function () {
+                if (cleaned) return;
+                cleaned = true;
+                if (shade.parentNode) shade.remove();
+            };
+            shade.addEventListener("animationend", cleanup, { once: true });
+            setTimeout(cleanup, 1200);
+            return true;
+        };
+
+        if (attach()) return;
+        if (typeof MutationObserver === "function") {
+            var observer = new MutationObserver(function () {
+                if (attach()) observer.disconnect();
+            });
+            observer.observe(root, { childList: true });
+            document.addEventListener("DOMContentLoaded", function () {
+                observer.disconnect();
+                attach();
+            }, { once: true });
+        } else {
+            document.addEventListener("DOMContentLoaded", attach, { once: true });
+        }
+    }
+
+    function setupReadingShadeTransition(fromBfcache) {
+        var exitState = readAndClearReadingExit();
+        if (!exitState) return;
+
+        var navigationType = getNavigationType();
+        if (!fromBfcache && navigationType === "reload") return;
+
+        var currentHref = normalizeHref(window.location.href);
+        if (exitState.href === currentHref) return;
+
+        var elapsed = Date.now() - exitState.ts;
+        var recent = elapsed >= 0 && elapsed <= INTERNAL_BACK_WINDOW_MS;
+        if (!recent && !hasInternalReferrer()) return;
+
+        if (root.hasAttribute("data-reading-page")) {
+            root.classList.add("hc-reading-continue");
+        } else {
+            mountReadingExitShade();
+        }
+    }
+
     window.addEventListener("pageshow", function (event) {
-        if (event.persisted) restore();
+        if (event.persisted) {
+            restore();
+            setupReadingShadeTransition(true);
+        }
     });
 
     window.addEventListener("pagehide", function () {
         var storage = safeSessionStorage();
         if (!storage) return;
+        var currentHref = normalizeHref(window.location.href);
+        var now = Date.now();
         try {
             storage.setItem(NAV_STATE_KEY, JSON.stringify({
-                href: normalizeHref(window.location.href),
-                ts: Date.now()
+                href: currentHref,
+                ts: now
             }));
+            if (root.hasAttribute("data-reading-page")) {
+                storage.setItem(READING_EXIT_KEY, JSON.stringify({
+                    href: currentHref,
+                    ts: now
+                }));
+            } else {
+                storage.removeItem(READING_EXIT_KEY);
+            }
         } catch (error) { /* storage is optional */ }
     });
 
@@ -478,4 +575,5 @@
 
     restore();
     setupInitialLoader();
+    setupReadingShadeTransition(false);
 })();

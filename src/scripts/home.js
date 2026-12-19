@@ -153,8 +153,8 @@
                 return 1 - hurry * 0.5;
             }
             // Move on the first frame so the scroll matches the immediate selection update.
-            function easeOutCubic(t) {
-                return 1 - Math.pow(1 - t, 3);
+            function easeOutQuart(t) {
+                return 1 - Math.pow(1 - t, 4);
             }
 
             function scrollDuration(distance, fast) {
@@ -188,7 +188,7 @@
                 var start = performance.now();
                 function frame(now) {
                     var progress = clamp((now - start) / duration, 0, 1);
-                    var eased = easeOutCubic(progress);
+                    var eased = easeOutQuart(progress);
                     if (targetLeft !== null) scroller.scrollLeft = fromLeft + deltaLeft * eased;
                     if (targetTop !== null) scroller.scrollTop = fromTop + deltaTop * eased;
                     if (progress < 1) {

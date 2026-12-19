@@ -30,7 +30,7 @@ const { Content } = await render(post.entry);
 import pageCssUrl from "../../../../../../styles/pages/post.css?url";
 ---
 
-<BaseLayout title={`${post.title} — Harcic's Blog`}>
+<BaseLayout title={`${post.title} — Harcic's Blog`} readingPage={true}>
     <Fragment slot="head-before-tokens">
         <link rel="stylesheet" href={syntaxCssUrl}>
         <link rel="stylesheet" href={giscusCssUrl}>

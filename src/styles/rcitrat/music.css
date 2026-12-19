@@ -255,14 +255,14 @@ html.rcitrat-preview .lyrics-line {
     color: var(--hc-on-2);
     opacity: 0.48;
     transition:
-        color var(--hc-duration-normal) var(--hc-ease),
-        opacity var(--hc-duration-normal) var(--hc-ease),
-        transform var(--hc-duration-normal) var(--hc-ease);
+        color var(--hc-duration-normal) var(--hc-ease-out),
+        opacity var(--hc-duration-normal) var(--hc-ease-out),
+        transform var(--hc-duration-normal) var(--hc-ease-out);
 }
 
 html.rcitrat-preview .lyrics-line::before {
     background: var(--hc-accent);
-    transition: height var(--hc-duration-normal) var(--hc-ease);
+    transition: height var(--hc-duration-normal) var(--hc-ease-out);
 }
 
 html.rcitrat-preview .lyrics-line.is-active {
@@ -337,7 +337,7 @@ html.rcitrat-preview .transport-button {
     transition:
         --hc-fill var(--hc-duration-normal) var(--hc-ease),
         background-color var(--hc-duration-normal) var(--hc-ease),
-        transform var(--hc-duration-fast) var(--hc-ease);
+        transform var(--hc-duration-fast) var(--hc-ease-out);
 }
 
 html.rcitrat-preview .transport-button:hover:not(:disabled) {

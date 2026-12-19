@@ -21,6 +21,7 @@ interface Props {
     includeIconsScript?: boolean;
     includeSiteScript?: boolean;
     includeThemeScript?: boolean;
+    readingPage?: boolean;
 }
 
 const {
@@ -35,7 +36,8 @@ const {
     includeSpeculationRules = true,
     includeIconsScript = true,
     includeSiteScript = true,
-    includeThemeScript = true
+    includeThemeScript = true,
+    readingPage = false
 } = Astro.props;
 
 const speculationRules = JSON.stringify({
@@ -55,7 +57,7 @@ const speculationRules = JSON.stringify({
 ---
 
 <!DOCTYPE html>
-<html lang={lang} data-theme={dataTheme} class="rcitrat-preview">
+<html lang={lang} data-theme={dataTheme} data-reading-page={readingPage ? "true" : undefined} class="rcitrat-preview">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content={viewport}>
