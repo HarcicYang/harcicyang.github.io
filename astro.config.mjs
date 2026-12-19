@@ -1,5 +1,6 @@
 import { defineConfig, passthroughImageService } from "astro/config";
 import { remarkMermaid } from "./src/lib/remark-mermaid.mjs";
+import { exportSharedThemeAssets } from "./src/lib/export-shared-assets.mjs";
 
 export default defineConfig({
     site: "https://harcic.is-a.dev",
@@ -7,6 +8,7 @@ export default defineConfig({
     build: {
         format: "preserve"
     },
+    integrations: [exportSharedThemeAssets()],
     image: {
         service: passthroughImageService()
     },

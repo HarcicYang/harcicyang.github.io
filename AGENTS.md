@@ -15,7 +15,7 @@ pnpm preview        # preview dist/ locally
 
 ## Architecture
 
-- `astro.config.mjs` — Astro config (`build.format: "preserve"` keeps both `/dir/` and exact `.html` routes like `/sickof.html`, `/schools/pc.html`; Shiki uses CSS variables mapped to the dynamic Catppuccin palette; `src/lib/remark-mermaid.mjs` preserves `mermaid` fences).
+- `astro.config.mjs` — Astro config (`build.format: "preserve"` keeps both `/dir/` and exact `.html` routes like `/sickof.html`, `/schools/pc.html`; Shiki uses CSS variables mapped to the dynamic Catppuccin palette; `src/lib/remark-mermaid.mjs` preserves `mermaid` fences; `src/lib/export-shared-assets.mjs` exports stable `/resource/` copies of shared theme CSS/JS for external consumers such as `../Servicic`).
 - `src/layouts/BaseLayout.astro` — shared page shell: loads hashed `theme.css`, `tokens.css`, `surfaces.css`, `icons.css`, synchronous `<head>` `color.js`, `speculationrules`, and bundled `icons.js` / `site.js` / `theme.js`.
 - `src/components/` — shared UI primitives (`BackButton.astro`, `ThemeToggle.astro`, `Comments.astro`, `SchoolFormPage.astro`, `SchoolResultPage.astro`, script wrappers).
 - `src/styles/` & `src/scripts/` — Vite-bundled and content-hashed stylesheets and scripts (no manual `?v=` query strings).
