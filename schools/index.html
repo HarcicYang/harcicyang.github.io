@@ -5,7 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>正在跳转</title>
     <script>
-        window.location.pathname = "/schools/pc.html";
+        (function () {
+            var internalReferrer = false;
+            try {
+                internalReferrer = !!document.referrer
+                    && window.location.origin !== "null"
+                    && new URL(document.referrer).origin === window.location.origin;
+            } catch (error) {
+                internalReferrer = false;
+            }
+            if (!internalReferrer) {
+                try {
+                    window.sessionStorage.removeItem("rcitrat.seed");
+                    window.sessionStorage.removeItem("rcitrat.nav");
+                } catch (error) { /* storage is optional */ }
+            }
+            window.location.replace("/schools/pc.html");
+        })();
     </script>
 </head>
 </html>

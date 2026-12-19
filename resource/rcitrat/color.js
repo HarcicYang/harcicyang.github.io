@@ -3,8 +3,11 @@
     "use strict";
 
     var STORAGE_KEY = "rcitrat.seed";
+    var LAST_BG_KEY = "rcitrat.last-bg";
+    var NAV_STATE_KEY = "rcitrat.nav";
     var THEME_KEY = "theme";
     var LOADER_SEEN_KEY = "rcitrat.initial-loader-seen";
+    var INTERNAL_BACK_WINDOW_MS = 3000;
     var BACKGROUNDS = [
         { background: "1.webp", dark: [153, 30, 38], light: [131, 22, 29] },
         { background: "2.webp", dark: [143, 94, 68], light: [127, 79, 54] },
@@ -23,6 +26,7 @@
     ];
     var FALLBACK = BACKGROUNDS[12];
     var pair = clonePair(FALLBACK);
+    var hasChosenPair = false;
     var root = document.documentElement;
     var assetBase = (window.RCITRAT_ASSET_BASE || "").replace(/\/$/, "");
 
@@ -49,7 +53,7 @@
     }
 
     function safeSessionStorage() {
-        try { return window.sessionStorage; } catch (error) { return safeLocalStorage(); }
+        try { return window.sessionStorage; } catch (error) { return null; }
     }
 
     function toLinear(channel) {
@@ -182,18 +186,130 @@
 
     function readStoredPair() {
         var storage = safeSessionStorage();
-        if (!storage) return clonePair(FALLBACK);
+        if (!storage) return null;
         try {
             var value = JSON.parse(storage.getItem(STORAGE_KEY));
             if (!value || !validRgb(value.dark) || !validRgb(value.light) || !knownBackground(value.background)) {
-                throw new Error("invalid seed");
+                return null;
             }
             return clonePair(value);
         } catch (error) {
-            var picked = clonePair(BACKGROUNDS[Math.floor(Math.random() * BACKGROUNDS.length)] || FALLBACK);
-            try { storage.setItem(STORAGE_KEY, JSON.stringify(picked)); } catch (_) {}
-            return picked;
+            return null;
         }
+    }
+
+    function normalizeHref(href) {
+        return String(href || "").split("#")[0];
+    }
+
+    function getNavigationType() {
+        try {
+            if (window.performance && typeof performance.getEntriesByType === "function") {
+                var entries = performance.getEntriesByType("navigation");
+                if (entries && entries[0] && entries[0].type) return entries[0].type;
+            }
+        } catch (error) { /* navigation timing is optional */ }
+        try {
+            if (window.performance && performance.navigation) {
+                if (performance.navigation.type === 1) return "reload";
+                if (performance.navigation.type === 2) return "back_forward";
+            }
+        } catch (error) { /* legacy navigation timing is optional */ }
+        return "navigate";
+    }
+
+    function hasInternalReferrer() {
+        try {
+            return !!document.referrer
+                && window.location.origin !== "null"
+                && new URL(document.referrer).origin === window.location.origin;
+        } catch (error) {
+            return false;
+        }
+    }
+
+    function readLastBackground() {
+        var storage = safeLocalStorage();
+        if (!storage) return null;
+        try {
+            var value = storage.getItem(LAST_BG_KEY);
+            return knownBackground(value) ? value : null;
+        } catch (error) {
+            return null;
+        }
+    }
+
+    function writeLastBackground(file) {
+        var storage = safeLocalStorage();
+        if (!storage || !knownBackground(file)) return;
+        try { storage.setItem(LAST_BG_KEY, file); } catch (error) { /* storage is optional */ }
+    }
+
+    function readAndClearNavState() {
+        var storage = safeSessionStorage();
+        if (!storage) return null;
+        var raw = null;
+        try {
+            raw = storage.getItem(NAV_STATE_KEY);
+            storage.removeItem(NAV_STATE_KEY);
+        } catch (error) {
+            return null;
+        }
+        if (!raw) return null;
+        try {
+            var value = JSON.parse(raw);
+            if (!value || typeof value.href !== "string" || typeof value.ts !== "number" || !isFinite(value.ts)) {
+                return null;
+            }
+            return value;
+        } catch (error) {
+            return null;
+        }
+    }
+
+    function chooseInitialPair() {
+        var previous = readStoredPair();
+        var lastNav = readAndClearNavState();
+        var navigationType = getNavigationType();
+        var internalReferrer = hasInternalReferrer();
+        var currentHref = normalizeHref(window.location.href);
+        var now = Date.now();
+        var elapsed = lastNav ? (now - lastNav.ts) : Infinity;
+        var recentDifferentInternalPage = Boolean(
+            lastNav
+            && lastNav.href !== currentHref
+            && elapsed >= 0
+            && elapsed <= INTERNAL_BACK_WINDOW_MS
+        );
+        var staleSameUrlRestore = Boolean(
+            lastNav
+            && lastNav.href === currentHref
+            && elapsed > INTERNAL_BACK_WINDOW_MS
+        );
+
+        var keepInternalSeed = false;
+        if (previous && navigationType !== "reload") {
+            if (navigationType === "back_forward") {
+                keepInternalSeed = recentDifferentInternalPage;
+            } else {
+                keepInternalSeed = internalReferrer && !staleSameUrlRestore;
+            }
+        }
+        if (keepInternalSeed) return previous;
+
+        var excluded = {};
+        if (previous && previous.background) excluded[previous.background] = true;
+        var lastBg = readLastBackground();
+        if (lastBg) excluded[lastBg] = true;
+
+        var choices = BACKGROUNDS.filter(function (item) {
+            return !excluded[item.background];
+        });
+        var pool = choices.length ? choices : BACKGROUNDS;
+        var picked = clonePair(pool[Math.floor(Math.random() * pool.length)] || FALLBACK);
+        writeStoredPair(picked);
+        writeLastBackground(picked.background);
+        return picked;
     }
 
     function writeStoredPair(value) {
@@ -267,6 +383,7 @@
                 background: knownBackground(background) ? background : pair.background
             });
             writeStoredPair(pair);
+            writeLastBackground(pair.background);
         }
         return applyMode(currentMode());
     }
@@ -283,7 +400,12 @@
     }
 
     function restore() {
-        pair = readStoredPair();
+        if (!hasChosenPair) {
+            pair = chooseInitialPair();
+            hasChosenPair = true;
+        } else {
+            pair = readStoredPair() || pair;
+        }
         applyBackground();
         return applyMode(currentMode());
     }
@@ -297,7 +419,22 @@
     };
 
     window.addEventListener("storage", function (event) {
-        if (event.key === THEME_KEY || event.key === STORAGE_KEY || event.key === null) restore();
+        if (event.key === THEME_KEY || event.key === null) restore();
+    });
+
+    window.addEventListener("pageshow", function (event) {
+        if (event.persisted) restore();
+    });
+
+    window.addEventListener("pagehide", function () {
+        var storage = safeSessionStorage();
+        if (!storage) return;
+        try {
+            storage.setItem(NAV_STATE_KEY, JSON.stringify({
+                href: normalizeHref(window.location.href),
+                ts: Date.now()
+            }));
+        } catch (error) { /* storage is optional */ }
     });
 
     var resizeQueued = false;
@@ -311,23 +448,17 @@
     }, { passive: true });
 
     function setupInitialLoader() {
-        var navigation = performance.getEntriesByType("navigation")[0];
-        var navigationType = navigation && navigation.type;
+        var navigationType = getNavigationType();
         if (navigationType === "back_forward") return;
 
         var seen = false;
         var storage = safeSessionStorage();
         try {
-            seen = storage && storage.getItem(LOADER_SEEN_KEY) === "1";
+            seen = !!(storage && storage.getItem(LOADER_SEEN_KEY) === "1");
             if (storage) storage.setItem(LOADER_SEEN_KEY, "1");
         } catch (error) { /* storage is optional */ }
 
-        var internalReferrer = false;
-        try {
-            internalReferrer = !!document.referrer && new URL(document.referrer).origin === window.location.origin;
-        } catch (error) { /* malformed referrers are treated as external */ }
-
-        if (navigationType !== "reload" && (seen || internalReferrer)) return;
+        if (navigationType !== "reload" && (seen || hasInternalReferrer())) return;
 
         root.classList.add("hc-initial-load");
         var finish = function () {
