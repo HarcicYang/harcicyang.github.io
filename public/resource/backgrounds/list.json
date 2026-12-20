@@ -69,6 +69,111 @@
       "file": "14.webp",
       "accentDark": [174, 117, 189],
       "accentLight": [94, 82, 99]
+    },
+    {
+      "file": "15.webp",
+      "accentDark": [214, 126, 62],
+      "accentLight": [178, 92, 36]
+    },
+    {
+      "file": "16.webp",
+      "accentDark": [204, 72, 138],
+      "accentLight": [166, 46, 108]
+    },
+    {
+      "file": "17.webp",
+      "accentDark": [196, 66, 78],
+      "accentLight": [158, 42, 54]
+    },
+    {
+      "file": "18.webp",
+      "accentDark": [122, 134, 174],
+      "accentLight": [86, 98, 136]
+    },
+    {
+      "file": "19.webp",
+      "accentDark": [176, 76, 98],
+      "accentLight": [138, 52, 74]
+    },
+    {
+      "file": "20.webp",
+      "accentDark": [78, 166, 152],
+      "accentLight": [52, 128, 118]
+    },
+    {
+      "file": "21.webp",
+      "accentDark": [114, 96, 182],
+      "accentLight": [82, 66, 146]
+    },
+    {
+      "file": "22.webp",
+      "accentDark": [218, 134, 178],
+      "accentLight": [174, 92, 136]
+    },
+    {
+      "file": "23.webp",
+      "accentDark": [184, 62, 76],
+      "accentLight": [146, 40, 54]
+    },
+    {
+      "file": "24.webp",
+      "accentDark": [176, 112, 204],
+      "accentLight": [132, 74, 162]
+    },
+    {
+      "file": "25.webp",
+      "accentDark": [208, 92, 146],
+      "accentLight": [168, 58, 112]
+    },
+    {
+      "file": "26.webp",
+      "accentDark": [206, 132, 58],
+      "accentLight": [168, 98, 34]
+    },
+    {
+      "file": "27.webp",
+      "accentDark": [88, 178, 194],
+      "accentLight": [54, 134, 152]
+    },
+    {
+      "file": "28.webp",
+      "accentDark": [196, 112, 126],
+      "accentLight": [154, 78, 94]
+    },
+    {
+      "file": "29.webp",
+      "accentDark": [196, 122, 186],
+      "accentLight": [148, 82, 142]
+    },
+    {
+      "file": "30.webp",
+      "accentDark": [204, 130, 68],
+      "accentLight": [164, 94, 40]
+    },
+    {
+      "file": "31.webp",
+      "accentDark": [68, 162, 154],
+      "accentLight": [44, 124, 118]
+    },
+    {
+      "file": "32.webp",
+      "accentDark": [96, 132, 198],
+      "accentLight": [62, 96, 162]
+    },
+    {
+      "file": "33.webp",
+      "accentDark": [94, 156, 204],
+      "accentLight": [60, 118, 166]
+    },
+    {
+      "file": "34.webp",
+      "accentDark": [156, 98, 192],
+      "accentLight": [116, 66, 154]
+    },
+    {
+      "file": "35.webp",
+      "accentDark": [114, 146, 186],
+      "accentLight": [78, 108, 148]
     }
   ]
 }

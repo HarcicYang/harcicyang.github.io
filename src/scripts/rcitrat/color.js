@@ -23,7 +23,28 @@
         { background: "11.webp", dark: [112, 108, 118], light: [102, 98, 109] },
         { background: "12.webp", dark: [168, 98, 76], light: [153, 88, 67] },
         { background: "13.webp", dark: [25, 73, 133], light: [18, 61, 112] },
-        { background: "14.webp", dark: [174, 117, 189], light: [94, 82, 99] }
+        { background: "14.webp", dark: [174, 117, 189], light: [94, 82, 99] },
+        { background: "15.webp", dark: [214, 126, 62], light: [178, 92, 36] },
+        { background: "16.webp", dark: [204, 72, 138], light: [166, 46, 108] },
+        { background: "17.webp", dark: [196, 66, 78], light: [158, 42, 54] },
+        { background: "18.webp", dark: [122, 134, 174], light: [86, 98, 136] },
+        { background: "19.webp", dark: [176, 76, 98], light: [138, 52, 74] },
+        { background: "20.webp", dark: [78, 166, 152], light: [52, 128, 118] },
+        { background: "21.webp", dark: [114, 96, 182], light: [82, 66, 146] },
+        { background: "22.webp", dark: [218, 134, 178], light: [174, 92, 136] },
+        { background: "23.webp", dark: [184, 62, 76], light: [146, 40, 54] },
+        { background: "24.webp", dark: [176, 112, 204], light: [132, 74, 162] },
+        { background: "25.webp", dark: [208, 92, 146], light: [168, 58, 112] },
+        { background: "26.webp", dark: [206, 132, 58], light: [168, 98, 34] },
+        { background: "27.webp", dark: [88, 178, 194], light: [54, 134, 152] },
+        { background: "28.webp", dark: [196, 112, 126], light: [154, 78, 94] },
+        { background: "29.webp", dark: [196, 122, 186], light: [148, 82, 142] },
+        { background: "30.webp", dark: [204, 130, 68], light: [164, 94, 40] },
+        { background: "31.webp", dark: [68, 162, 154], light: [44, 124, 118] },
+        { background: "32.webp", dark: [96, 132, 198], light: [62, 96, 162] },
+        { background: "33.webp", dark: [94, 156, 204], light: [60, 118, 166] },
+        { background: "34.webp", dark: [156, 98, 192], light: [116, 66, 154] },
+        { background: "35.webp", dark: [114, 146, 186], light: [78, 108, 148] }
     ];
     var FALLBACK = BACKGROUNDS[12];
     var pair = clonePair(FALLBACK);
