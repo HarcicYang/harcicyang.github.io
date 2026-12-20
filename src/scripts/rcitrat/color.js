@@ -10,41 +10,52 @@
     var LOADER_SEEN_KEY = "rcitrat.initial-loader-seen";
     var INTERNAL_BACK_WINDOW_MS = 3000;
     var BACKGROUNDS = [
-        { background: "1.webp", dark: [153, 30, 38], light: [131, 22, 29] },
-        { background: "2.webp", dark: [143, 94, 68], light: [127, 79, 54] },
-        { background: "3.webp", dark: [107, 89, 109], light: [93, 76, 96] },
-        { background: "4.webp", dark: [117, 126, 189], light: [58, 60, 85] },
-        { background: "5.webp", dark: [158, 91, 144], light: [144, 77, 130] },
-        { background: "6.webp", dark: [189, 117, 150], light: [84, 70, 76] },
-        { background: "7.webp", dark: [96, 90, 161], light: [79, 71, 132] },
-        { background: "8.webp", dark: [103, 104, 116], light: [94, 95, 107] },
-        { background: "9.webp", dark: [109, 85, 141], light: [88, 67, 114] },
-        { background: "10.webp", dark: [157, 94, 90], light: [132, 68, 62] },
-        { background: "11.webp", dark: [112, 108, 118], light: [102, 98, 109] },
-        { background: "12.webp", dark: [168, 98, 76], light: [153, 88, 67] },
-        { background: "13.webp", dark: [25, 73, 133], light: [18, 61, 112] },
-        { background: "14.webp", dark: [174, 117, 189], light: [94, 82, 99] },
-        { background: "15.webp", dark: [214, 126, 62], light: [178, 92, 36] },
-        { background: "16.webp", dark: [204, 72, 138], light: [166, 46, 108] },
-        { background: "17.webp", dark: [196, 66, 78], light: [158, 42, 54] },
-        { background: "18.webp", dark: [122, 134, 174], light: [86, 98, 136] },
-        { background: "19.webp", dark: [176, 76, 98], light: [138, 52, 74] },
-        { background: "20.webp", dark: [78, 166, 152], light: [52, 128, 118] },
-        { background: "21.webp", dark: [114, 96, 182], light: [82, 66, 146] },
-        { background: "22.webp", dark: [218, 134, 178], light: [174, 92, 136] },
-        { background: "23.webp", dark: [184, 62, 76], light: [146, 40, 54] },
-        { background: "24.webp", dark: [176, 112, 204], light: [132, 74, 162] },
-        { background: "25.webp", dark: [208, 92, 146], light: [168, 58, 112] },
-        { background: "26.webp", dark: [206, 132, 58], light: [168, 98, 34] },
-        { background: "27.webp", dark: [88, 178, 194], light: [54, 134, 152] },
-        { background: "28.webp", dark: [196, 112, 126], light: [154, 78, 94] },
-        { background: "29.webp", dark: [196, 122, 186], light: [148, 82, 142] },
-        { background: "30.webp", dark: [204, 130, 68], light: [164, 94, 40] },
-        { background: "31.webp", dark: [68, 162, 154], light: [44, 124, 118] },
-        { background: "32.webp", dark: [96, 132, 198], light: [62, 96, 162] },
-        { background: "33.webp", dark: [94, 156, 204], light: [60, 118, 166] },
-        { background: "34.webp", dark: [156, 98, 192], light: [116, 66, 154] },
-        { background: "35.webp", dark: [114, 146, 186], light: [78, 108, 148] }
+        { background: "1.webp", dark: [153, 30, 38], light: [131, 22, 29], caption: "二阶堂希罗 · 持棍抗狱" },
+        { background: "2.webp", dark: [143, 94, 68], light: [127, 79, 54], caption: "爻光 · 崩坏：星穹铁道「吉凶之外」" },
+        { background: "3.webp", dark: [107, 89, 109], light: [93, 76, 96], caption: "三月七 · 崩坏：星穹铁道" },
+        { background: "4.webp", dark: [117, 126, 189], light: [58, 60, 85], caption: "戴因斯雷布 · 原神" },
+        { background: "5.webp", dark: [158, 91, 144], light: [144, 77, 130], caption: "昔涟 · 崩坏：星穹铁道「翁法罗斯」" },
+        { background: "6.webp", dark: [189, 117, 150], light: [84, 70, 76], caption: "星穹列车 · 愿此行，终抵群星" },
+        { background: "7.webp", dark: [96, 90, 161], light: [79, 71, 132], caption: "流萤 · 「记忆是梦的开场白」" },
+        { background: "8.webp", dark: [103, 104, 116], light: [94, 95, 107], caption: "流萤 · 春日手信" },
+        { background: "9.webp", dark: [109, 85, 141], light: [88, 67, 114], caption: "流萤与开拓者 · 秘密基地的合影" },
+        { background: "10.webp", dark: [157, 94, 90], light: [132, 68, 62], caption: "爱莉希雅 · 往世乐土" },
+        { background: "11.webp", dark: [112, 108, 118], light: [102, 98, 109], caption: "31A 小队 · 炽焰天穹" },
+        { background: "12.webp", dark: [168, 98, 76], light: [153, 88, 67], caption: "黑见茜香 · 夕阳下的秋千" },
+        { background: "13.webp", dark: [25, 73, 133], light: [18, 61, 112], caption: "布洛妮娅 · 崩坏3" },
+        { background: "14.webp", dark: [174, 117, 189], light: [94, 82, 99], caption: "二阶堂希罗 · 以死回溯" },
+        { background: "15.webp", dark: [214, 126, 62], light: [178, 92, 36], caption: "琪亚娜 · 崩坏3「薪炎永燃」" },
+        { background: "16.webp", dark: [204, 72, 138], light: [166, 46, 108], caption: "二阶堂希罗 · 配信少女的私密账号迷宫" },
+        { background: "17.webp", dark: [196, 66, 78], light: [158, 42, 54], caption: "二阶堂希罗 · 提灯红夜" },
+        { background: "18.webp", dark: [122, 134, 174], light: [86, 98, 136], caption: "古河渚与冈崎朋也 · CLANNAD「樱花坡道」" },
+        { background: "19.webp", dark: [176, 76, 98], light: [138, 52, 74], caption: "樱羽艾玛 · 魔法少女的魔女审判" },
+        { background: "20.webp", dark: [78, 166, 152], light: [52, 128, 118], caption: "樱羽艾玛 · 魔女化" },
+        { background: "21.webp", dark: [114, 96, 182], light: [82, 66, 146], caption: "二阶堂希罗 · 回溯初醒" },
+        { background: "22.webp", dark: [218, 134, 178], light: [174, 92, 136], caption: "樱羽艾玛与二阶堂希罗 · 终章「魔女安息」" },
+        { background: "23.webp", dark: [184, 62, 76], light: [146, 40, 54], caption: "二阶堂希罗 · 碎镜之下" },
+        { background: "24.webp", dark: [176, 112, 204], light: [132, 74, 162], caption: "爱莉希雅 · 真我·人之律者" },
+        { background: "25.webp", dark: [208, 92, 146], light: [168, 58, 112], caption: "糖糖与超天酱 · 主播女孩重度依赖" },
+        { background: "26.webp", dark: [206, 132, 58], light: [168, 98, 34], caption: "凯文 · 崩坏3「天火出鞘」" },
+        { background: "27.webp", dark: [88, 178, 194], light: [54, 134, 152], caption: "砂狼白子 · 碧蓝档案" },
+        { background: "28.webp", dark: [196, 112, 126], light: [154, 78, 94], caption: "爱莉希雅 · 暮色摩天轮" },
+        { background: "29.webp", dark: [196, 122, 186], light: [148, 82, 142], caption: "爱莉希雅 · 崩坏3" },
+        { background: "30.webp", dark: [204, 130, 68], light: [164, 94, 40], caption: "茅森月歌 · 夕阳舞台" },
+        { background: "31.webp", dark: [68, 162, 154], light: [44, 124, 118], caption: "茅森月歌 · 炽焰天穹" },
+        { background: "32.webp", dark: [96, 132, 198], light: [62, 96, 162], caption: "鸣濑白羽 · Summer Pockets" },
+        { background: "33.webp", dark: [94, 156, 204], light: [60, 118, 166], caption: "鸣濑白羽 · Summer Pockets「盛夏午后」" },
+        { background: "34.webp", dark: [156, 98, 192], light: [116, 66, 154], caption: "姬子与素子 · 崩坏：星穹铁道「二相乐园」" },
+        { background: "35.webp", dark: [114, 146, 186], light: [78, 108, 148], caption: "神里绫华 · 原神「花时来信」" },
+        { background: "36.webp", dark: [84, 176, 130], light: [50, 134, 92], caption: "远野汉娜与橘雪莉 · 骑着扫帚起飞" },
+        { background: "37.webp", dark: [222, 134, 178], light: [178, 88, 134], caption: "由依与日向秀树 · Angel Beats!" },
+        { background: "38.webp", dark: [122, 146, 202], light: [80, 104, 162], caption: "死后世界战线 · Angel Beats!" },
+        { background: "39.webp", dark: [214, 72, 86], light: [172, 44, 58], caption: "天童爱丽丝 · UNRESPONSIVE" },
+        { background: "40.webp", dark: [172, 72, 86], light: [134, 48, 62], caption: "二阶堂希罗与樱羽艾玛 · 午后回廊" },
+        { background: "41.webp", dark: [164, 114, 214], light: [120, 72, 174], caption: "大黑塔 · 崩坏：星穹铁道" },
+        { background: "42.webp", dark: [222, 136, 132], light: [182, 92, 90], caption: "塞西莉亚与劳伦斯 · 白圣女与黑牧师" },
+        { background: "43.webp", dark: [82, 148, 212], light: [48, 108, 172], caption: "友利奈绪 · Charlotte" },
+        { background: "44.webp", dark: [184, 146, 176], light: [138, 100, 132], caption: "立华奏 · Angel Beats!" },
+        { background: "45.webp", dark: [134, 152, 224], light: [88, 108, 184], caption: "普拉娜与阿罗娜 · 碧蓝档案「一切奇迹的起点」" },
+        { background: "46.webp", dark: [74, 168, 228], light: [38, 124, 188], caption: "补习部 · 碧蓝档案「伊甸园条约篇」" }
     ];
     var FALLBACK = BACKGROUNDS[12];
     var pair = clonePair(FALLBACK);
@@ -56,11 +67,23 @@
         return Math.min(high, Math.max(low, value));
     }
 
+    function findBackground(file) {
+        for (var i = 0; i < BACKGROUNDS.length; i += 1) {
+            if (BACKGROUNDS[i].background === file) return BACKGROUNDS[i];
+        }
+        return null;
+    }
+
     function clonePair(value) {
+        var bg = value.background || FALLBACK.background;
+        var entry = findBackground(bg);
         return {
             dark: (value.dark || FALLBACK.dark).slice(0, 3),
             light: (value.light || FALLBACK.light).slice(0, 3),
-            background: value.background || FALLBACK.background
+            background: bg,
+            caption: typeof value.caption === "string" && value.caption
+                ? value.caption
+                : (entry && entry.caption ? entry.caption : "")
         };
     }
 
@@ -351,7 +374,52 @@
         return assetBase + "/resource/backgrounds/" + filename;
     }
 
+    var captionMountQueued = false;
+
+    function syncBackgroundCaption() {
+        var captionText = root.hasAttribute("data-reading-page") ? "" : (pair.caption || "");
+        var apply = function () {
+            if (!document.body) return false;
+            var node = document.body.querySelector(".hc-bg-caption");
+            if (!captionText) {
+                if (node) node.textContent = "";
+                return true;
+            }
+            if (!node) {
+                node = document.createElement("div");
+                node.className = "hc-bg-caption";
+                node.setAttribute("aria-hidden", "true");
+                document.body.insertBefore(node, document.body.firstChild);
+            }
+            node.textContent = captionText;
+            return true;
+        };
+
+        if (apply() || captionMountQueued) return;
+        captionMountQueued = true;
+        var onReady = function () {
+            captionMountQueued = false;
+            syncBackgroundCaption();
+        };
+        if (typeof MutationObserver === "function") {
+            var observer = new MutationObserver(function () {
+                if (document.body) {
+                    observer.disconnect();
+                    onReady();
+                }
+            });
+            observer.observe(root, { childList: true });
+            document.addEventListener("DOMContentLoaded", function () {
+                observer.disconnect();
+                onReady();
+            }, { once: true });
+        } else {
+            document.addEventListener("DOMContentLoaded", onReady, { once: true });
+        }
+    }
+
     function applyBackground() {
+        syncBackgroundCaption();
         if (root.hasAttribute("data-playing") || root.hasAttribute("data-cover-background")) return;
         root.style.setProperty("--bg-image", "url('" + backgroundUrl(pair.background) + "')");
     }
@@ -406,6 +474,7 @@
             });
             writeStoredPair(pair);
             writeLastBackground(pair.background);
+            syncBackgroundCaption();
         }
         return applyMode(currentMode());
     }

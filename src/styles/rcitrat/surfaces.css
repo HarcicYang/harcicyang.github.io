@@ -68,6 +68,43 @@ html.rcitrat-preview .back-btn {
     background: var(--hc-bg);
 }
 
+html.rcitrat-preview .hc-bg-caption {
+    position: fixed;
+    left: 50%;
+    bottom: max(12px, env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    z-index: 0;
+    max-width: min(86vw, 480px);
+    padding: 0 0.75rem;
+    pointer-events: none;
+    user-select: none;
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: color-mix(in oklab, var(--hc-on) 58%, transparent);
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+    opacity: 1;
+    transition: opacity var(--hc-duration, 240ms) var(--hc-ease-out, ease);
+}
+
+html.rcitrat-preview[data-theme="light"] .hc-bg-caption {
+    color: color-mix(in oklab, var(--hc-on) 54%, transparent);
+    text-shadow: 0 1px 10px rgba(255, 255, 255, 0.75);
+}
+
+html.rcitrat-preview[data-reading-page] .hc-bg-caption,
+html.rcitrat-preview[data-playing] .hc-bg-caption,
+html.rcitrat-preview[data-cover-background] .hc-bg-caption,
+html.rcitrat-preview.hc-initial-load:not(.hc-initial-load-done) .hc-bg-caption,
+html.rcitrat-preview .hc-bg-caption:empty {
+    opacity: 0;
+}
+
 .reading-background-shade.is-exiting {
     opacity: 0.5;
     animation: readingBackgroundLighten 780ms var(--hc-ease-out) 60ms forwards;
@@ -1278,7 +1315,8 @@ html.rcitrat-preview .msg-bubble {
     html.rcitrat-preview .app-tab,
     html.rcitrat-preview .playlist-item,
     html.rcitrat-preview .post-card,
-    html.rcitrat-preview .gallery-item {
+    html.rcitrat-preview .gallery-item,
+    html.rcitrat-preview .hc-bg-caption {
         transition-duration: .01ms !important;
         animation-duration: .01ms !important;
     }

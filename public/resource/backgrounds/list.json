@@ -2,178 +2,647 @@
   "backgrounds": [
     {
       "file": "1.webp",
-      "accentDark": [153, 30, 38],
-      "accentLight": [131, 22, 29]
+      "accentDark": [
+        153,
+        30,
+        38
+      ],
+      "accentLight": [
+        131,
+        22,
+        29
+      ],
+      "caption": "二阶堂希罗 · 持棍抗狱"
     },
     {
       "file": "2.webp",
-      "accentDark": [143, 94, 68],
-      "accentLight": [127, 79, 54]
+      "accentDark": [
+        143,
+        94,
+        68
+      ],
+      "accentLight": [
+        127,
+        79,
+        54
+      ],
+      "caption": "爻光 · 崩坏：星穹铁道「吉凶之外」"
     },
     {
       "file": "3.webp",
-      "accentDark": [107, 89, 109],
-      "accentLight": [93, 76, 96]
+      "accentDark": [
+        107,
+        89,
+        109
+      ],
+      "accentLight": [
+        93,
+        76,
+        96
+      ],
+      "caption": "三月七 · 崩坏：星穹铁道"
     },
     {
       "file": "4.webp",
-      "accentDark": [117, 126, 189],
-      "accentLight": [58, 60, 85]
+      "accentDark": [
+        117,
+        126,
+        189
+      ],
+      "accentLight": [
+        58,
+        60,
+        85
+      ],
+      "caption": "戴因斯雷布 · 原神"
     },
     {
       "file": "5.webp",
-      "accentDark": [158, 91, 144],
-      "accentLight": [144, 77, 130]
+      "accentDark": [
+        158,
+        91,
+        144
+      ],
+      "accentLight": [
+        144,
+        77,
+        130
+      ],
+      "caption": "昔涟 · 崩坏：星穹铁道「翁法罗斯」"
     },
     {
       "file": "6.webp",
-      "accentDark": [189, 117, 150],
-      "accentLight": [84, 70, 76]
+      "accentDark": [
+        189,
+        117,
+        150
+      ],
+      "accentLight": [
+        84,
+        70,
+        76
+      ],
+      "caption": "星穹列车 · 愿此行，终抵群星"
     },
     {
       "file": "7.webp",
-      "accentDark": [96, 90, 161],
-      "accentLight": [79, 71, 132]
+      "accentDark": [
+        96,
+        90,
+        161
+      ],
+      "accentLight": [
+        79,
+        71,
+        132
+      ],
+      "caption": "流萤 · 「记忆是梦的开场白」"
     },
     {
       "file": "8.webp",
-      "accentDark": [103, 104, 116],
-      "accentLight": [94, 95, 107]
+      "accentDark": [
+        103,
+        104,
+        116
+      ],
+      "accentLight": [
+        94,
+        95,
+        107
+      ],
+      "caption": "流萤 · 春日手信"
     },
     {
       "file": "9.webp",
-      "accentDark": [109, 85, 141],
-      "accentLight": [88, 67, 114]
+      "accentDark": [
+        109,
+        85,
+        141
+      ],
+      "accentLight": [
+        88,
+        67,
+        114
+      ],
+      "caption": "流萤与开拓者 · 秘密基地的合影"
     },
     {
       "file": "10.webp",
-      "accentDark": [157, 94, 90],
-      "accentLight": [132, 68, 62]
+      "accentDark": [
+        157,
+        94,
+        90
+      ],
+      "accentLight": [
+        132,
+        68,
+        62
+      ],
+      "caption": "爱莉希雅 · 往世乐土"
     },
     {
       "file": "11.webp",
-      "accentDark": [112, 108, 118],
-      "accentLight": [102, 98, 109]
+      "accentDark": [
+        112,
+        108,
+        118
+      ],
+      "accentLight": [
+        102,
+        98,
+        109
+      ],
+      "caption": "31A 小队 · 炽焰天穹"
     },
     {
       "file": "12.webp",
-      "accentDark": [168, 98, 76],
-      "accentLight": [153, 88, 67]
+      "accentDark": [
+        168,
+        98,
+        76
+      ],
+      "accentLight": [
+        153,
+        88,
+        67
+      ],
+      "caption": "黑见茜香 · 夕阳下的秋千"
     },
     {
       "file": "13.webp",
-      "accentDark": [25, 73, 133],
-      "accentLight": [18, 61, 112]
+      "accentDark": [
+        25,
+        73,
+        133
+      ],
+      "accentLight": [
+        18,
+        61,
+        112
+      ],
+      "caption": "布洛妮娅 · 崩坏3"
     },
     {
       "file": "14.webp",
-      "accentDark": [174, 117, 189],
-      "accentLight": [94, 82, 99]
+      "accentDark": [
+        174,
+        117,
+        189
+      ],
+      "accentLight": [
+        94,
+        82,
+        99
+      ],
+      "caption": "二阶堂希罗 · 以死回溯"
     },
     {
       "file": "15.webp",
-      "accentDark": [214, 126, 62],
-      "accentLight": [178, 92, 36]
+      "accentDark": [
+        214,
+        126,
+        62
+      ],
+      "accentLight": [
+        178,
+        92,
+        36
+      ],
+      "caption": "琪亚娜 · 崩坏3「薪炎永燃」"
     },
     {
       "file": "16.webp",
-      "accentDark": [204, 72, 138],
-      "accentLight": [166, 46, 108]
+      "accentDark": [
+        204,
+        72,
+        138
+      ],
+      "accentLight": [
+        166,
+        46,
+        108
+      ],
+      "caption": "二阶堂希罗 · 配信少女的私密账号迷宫"
     },
     {
       "file": "17.webp",
-      "accentDark": [196, 66, 78],
-      "accentLight": [158, 42, 54]
+      "accentDark": [
+        196,
+        66,
+        78
+      ],
+      "accentLight": [
+        158,
+        42,
+        54
+      ],
+      "caption": "二阶堂希罗 · 提灯红夜"
     },
     {
       "file": "18.webp",
-      "accentDark": [122, 134, 174],
-      "accentLight": [86, 98, 136]
+      "accentDark": [
+        122,
+        134,
+        174
+      ],
+      "accentLight": [
+        86,
+        98,
+        136
+      ],
+      "caption": "古河渚与冈崎朋也 · CLANNAD「樱花坡道」"
     },
     {
       "file": "19.webp",
-      "accentDark": [176, 76, 98],
-      "accentLight": [138, 52, 74]
+      "accentDark": [
+        176,
+        76,
+        98
+      ],
+      "accentLight": [
+        138,
+        52,
+        74
+      ],
+      "caption": "樱羽艾玛 · 魔法少女的魔女审判"
     },
     {
       "file": "20.webp",
-      "accentDark": [78, 166, 152],
-      "accentLight": [52, 128, 118]
+      "accentDark": [
+        78,
+        166,
+        152
+      ],
+      "accentLight": [
+        52,
+        128,
+        118
+      ],
+      "caption": "樱羽艾玛 · 魔女化"
     },
     {
       "file": "21.webp",
-      "accentDark": [114, 96, 182],
-      "accentLight": [82, 66, 146]
+      "accentDark": [
+        114,
+        96,
+        182
+      ],
+      "accentLight": [
+        82,
+        66,
+        146
+      ],
+      "caption": "二阶堂希罗 · 回溯初醒"
     },
     {
       "file": "22.webp",
-      "accentDark": [218, 134, 178],
-      "accentLight": [174, 92, 136]
+      "accentDark": [
+        218,
+        134,
+        178
+      ],
+      "accentLight": [
+        174,
+        92,
+        136
+      ],
+      "caption": "樱羽艾玛与二阶堂希罗 · 终章「魔女安息」"
     },
     {
       "file": "23.webp",
-      "accentDark": [184, 62, 76],
-      "accentLight": [146, 40, 54]
+      "accentDark": [
+        184,
+        62,
+        76
+      ],
+      "accentLight": [
+        146,
+        40,
+        54
+      ],
+      "caption": "二阶堂希罗 · 碎镜之下"
     },
     {
       "file": "24.webp",
-      "accentDark": [176, 112, 204],
-      "accentLight": [132, 74, 162]
+      "accentDark": [
+        176,
+        112,
+        204
+      ],
+      "accentLight": [
+        132,
+        74,
+        162
+      ],
+      "caption": "爱莉希雅 · 真我·人之律者"
     },
     {
       "file": "25.webp",
-      "accentDark": [208, 92, 146],
-      "accentLight": [168, 58, 112]
+      "accentDark": [
+        208,
+        92,
+        146
+      ],
+      "accentLight": [
+        168,
+        58,
+        112
+      ],
+      "caption": "糖糖与超天酱 · 主播女孩重度依赖"
     },
     {
       "file": "26.webp",
-      "accentDark": [206, 132, 58],
-      "accentLight": [168, 98, 34]
+      "accentDark": [
+        206,
+        132,
+        58
+      ],
+      "accentLight": [
+        168,
+        98,
+        34
+      ],
+      "caption": "凯文 · 崩坏3「天火出鞘」"
     },
     {
       "file": "27.webp",
-      "accentDark": [88, 178, 194],
-      "accentLight": [54, 134, 152]
+      "accentDark": [
+        88,
+        178,
+        194
+      ],
+      "accentLight": [
+        54,
+        134,
+        152
+      ],
+      "caption": "砂狼白子 · 碧蓝档案"
     },
     {
       "file": "28.webp",
-      "accentDark": [196, 112, 126],
-      "accentLight": [154, 78, 94]
+      "accentDark": [
+        196,
+        112,
+        126
+      ],
+      "accentLight": [
+        154,
+        78,
+        94
+      ],
+      "caption": "爱莉希雅 · 暮色摩天轮"
     },
     {
       "file": "29.webp",
-      "accentDark": [196, 122, 186],
-      "accentLight": [148, 82, 142]
+      "accentDark": [
+        196,
+        122,
+        186
+      ],
+      "accentLight": [
+        148,
+        82,
+        142
+      ],
+      "caption": "爱莉希雅 · 崩坏3"
     },
     {
       "file": "30.webp",
-      "accentDark": [204, 130, 68],
-      "accentLight": [164, 94, 40]
+      "accentDark": [
+        204,
+        130,
+        68
+      ],
+      "accentLight": [
+        164,
+        94,
+        40
+      ],
+      "caption": "茅森月歌 · 夕阳舞台"
     },
     {
       "file": "31.webp",
-      "accentDark": [68, 162, 154],
-      "accentLight": [44, 124, 118]
+      "accentDark": [
+        68,
+        162,
+        154
+      ],
+      "accentLight": [
+        44,
+        124,
+        118
+      ],
+      "caption": "茅森月歌 · 炽焰天穹"
     },
     {
       "file": "32.webp",
-      "accentDark": [96, 132, 198],
-      "accentLight": [62, 96, 162]
+      "accentDark": [
+        96,
+        132,
+        198
+      ],
+      "accentLight": [
+        62,
+        96,
+        162
+      ],
+      "caption": "鸣濑白羽 · Summer Pockets"
     },
     {
       "file": "33.webp",
-      "accentDark": [94, 156, 204],
-      "accentLight": [60, 118, 166]
+      "accentDark": [
+        94,
+        156,
+        204
+      ],
+      "accentLight": [
+        60,
+        118,
+        166
+      ],
+      "caption": "鸣濑白羽 · Summer Pockets「盛夏午后」"
     },
     {
       "file": "34.webp",
-      "accentDark": [156, 98, 192],
-      "accentLight": [116, 66, 154]
+      "accentDark": [
+        156,
+        98,
+        192
+      ],
+      "accentLight": [
+        116,
+        66,
+        154
+      ],
+      "caption": "姬子与素子 · 崩坏：星穹铁道「二相乐园」"
     },
     {
       "file": "35.webp",
-      "accentDark": [114, 146, 186],
-      "accentLight": [78, 108, 148]
+      "accentDark": [
+        114,
+        146,
+        186
+      ],
+      "accentLight": [
+        78,
+        108,
+        148
+      ],
+      "caption": "神里绫华 · 原神「花时来信」"
+    },
+    {
+      "file": "36.webp",
+      "accentDark": [
+        84,
+        176,
+        130
+      ],
+      "accentLight": [
+        50,
+        134,
+        92
+      ],
+      "caption": "远野汉娜与橘雪莉 · 骑着扫帚起飞"
+    },
+    {
+      "file": "37.webp",
+      "accentDark": [
+        222,
+        134,
+        178
+      ],
+      "accentLight": [
+        178,
+        88,
+        134
+      ],
+      "caption": "由依与日向秀树 · Angel Beats!"
+    },
+    {
+      "file": "38.webp",
+      "accentDark": [
+        122,
+        146,
+        202
+      ],
+      "accentLight": [
+        80,
+        104,
+        162
+      ],
+      "caption": "死后世界战线 · Angel Beats!"
+    },
+    {
+      "file": "39.webp",
+      "accentDark": [
+        214,
+        72,
+        86
+      ],
+      "accentLight": [
+        172,
+        44,
+        58
+      ],
+      "caption": "天童爱丽丝 · UNRESPONSIVE"
+    },
+    {
+      "file": "40.webp",
+      "accentDark": [
+        172,
+        72,
+        86
+      ],
+      "accentLight": [
+        134,
+        48,
+        62
+      ],
+      "caption": "二阶堂希罗与樱羽艾玛 · 午后回廊"
+    },
+    {
+      "file": "41.webp",
+      "accentDark": [
+        164,
+        114,
+        214
+      ],
+      "accentLight": [
+        120,
+        72,
+        174
+      ],
+      "caption": "大黑塔 · 崩坏：星穹铁道"
+    },
+    {
+      "file": "42.webp",
+      "accentDark": [
+        222,
+        136,
+        132
+      ],
+      "accentLight": [
+        182,
+        92,
+        90
+      ],
+      "caption": "塞西莉亚与劳伦斯 · 白圣女与黑牧师"
+    },
+    {
+      "file": "43.webp",
+      "accentDark": [
+        82,
+        148,
+        212
+      ],
+      "accentLight": [
+        48,
+        108,
+        172
+      ],
+      "caption": "友利奈绪 · Charlotte"
+    },
+    {
+      "file": "44.webp",
+      "accentDark": [
+        184,
+        146,
+        176
+      ],
+      "accentLight": [
+        138,
+        100,
+        132
+      ],
+      "caption": "立华奏 · Angel Beats!"
+    },
+    {
+      "file": "45.webp",
+      "accentDark": [
+        134,
+        152,
+        224
+      ],
+      "accentLight": [
+        88,
+        108,
+        184
+      ],
+      "caption": "普拉娜与阿罗娜 · 碧蓝档案「一切奇迹的起点」"
+    },
+    {
+      "file": "46.webp",
+      "accentDark": [
+        74,
+        168,
+        228
+      ],
+      "accentLight": [
+        38,
+        124,
+        188
+      ],
+      "caption": "补习部 · 碧蓝档案「伊甸园条约篇」"
     }
   ]
 }
