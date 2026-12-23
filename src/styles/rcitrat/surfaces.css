@@ -328,7 +328,6 @@ html.rcitrat-preview .hub-frame::after {
 
 html.rcitrat-preview .hub-tab,
 html.rcitrat-preview .module-group-toggle,
-html.rcitrat-preview .about-tags span,
 html.rcitrat-preview .module-group-entry,
 html.rcitrat-preview .theme-toggle,
 html.rcitrat-preview .back-btn,
@@ -437,7 +436,6 @@ html.rcitrat-preview .hub-panel.is-current .about-mark {
         0 0 34px 10px color-mix(in oklab, var(--hc-primary-container) 28%, transparent);
 }
 html.rcitrat-preview .about-desc,
-html.rcitrat-preview .about-tags span,
 html.rcitrat-preview .module-desc,
 html.rcitrat-preview .module-group-entry-desc {
     color: var(--hc-on-2);
@@ -1094,7 +1092,6 @@ html.rcitrat-preview :is(
     .module-group-toggle,
     .module-group-entry,
     .about-mark,
-    .about-tags span,
     .theme-toggle,
     .back-btn,
     .glass-btn,
