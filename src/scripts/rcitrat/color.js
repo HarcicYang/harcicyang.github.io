@@ -55,7 +55,8 @@
         { background: "43.webp", dark: [82, 148, 212], light: [48, 108, 172], caption: "友利奈绪 · Charlotte" },
         { background: "44.webp", dark: [184, 146, 176], light: [138, 100, 132], caption: "立华奏 · Angel Beats!" },
         { background: "45.webp", dark: [134, 152, 224], light: [88, 108, 184], caption: "普拉娜与阿罗娜 · 碧蓝档案「一切奇迹的起点」" },
-        { background: "46.webp", dark: [74, 168, 228], light: [38, 124, 188], caption: "补习部 · 碧蓝档案「伊甸园条约篇」" }
+        { background: "46.webp", dark: [74, 168, 228], light: [38, 124, 188], caption: "补习部 · 碧蓝档案「伊甸园条约篇」" },
+        { background: "47.webp", dark: [224, 134, 116], light: [182, 90, 74], caption: "亚托莉与斑鸠夏生 · ATRI -My Dear Moments-" }
     ];
     var FALLBACK = BACKGROUNDS[12];
     var pair = clonePair(FALLBACK);
